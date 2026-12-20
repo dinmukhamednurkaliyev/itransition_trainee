@@ -6,8 +6,6 @@ Develop a single-player web game based on Rock Paper Scissors with configurable 
 
 The application allows players to customize the available moves and play against the computer.
 
-See [Design System](DESIGN_SYSTEM.md) for the CSS architecture, design tokens, and responsive layout rules.
-
 ## Definitions
 
 ### Rock Paper Scissors

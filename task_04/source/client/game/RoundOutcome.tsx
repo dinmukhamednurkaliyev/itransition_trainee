@@ -19,17 +19,11 @@ function RoundMove({ move, label, result }: RoundMoveProperties) {
     <div className={styles.card} data-result={result}>
       <p className={styles.label}>{label}</p>
 
-      <img
-        className={styles.image}
-        src={move.image ?? images.moves.unknown}
-        alt=""
-      />
+      <img className={styles.image} src={move.image ?? images.moves.unknown} alt="" />
 
       <p className={styles.name}>{move.name}</p>
 
-      <p className={styles.status}>
-        {translate(`game.moveStatus.${result}`)}
-      </p>
+      <p className={styles.status}>{translate(`game.moveStatus.${result}`)}</p>
     </div>
   );
 }
@@ -49,8 +43,7 @@ export function RoundOutcome({
 }: RoundOutcomeProperties) {
   const { t: translate } = useTranslation();
 
-  const computerResult =
-    result === 'win' ? 'lose' : result === 'lose' ? 'win' : 'draw';
+  const computerResult = result === 'win' ? 'lose' : result === 'lose' ? 'win' : 'draw';
 
   const winnerMove = result === 'win' ? playerMove : computerMove;
   const loserMove = result === 'win' ? computerMove : playerMove;
@@ -58,11 +51,7 @@ export function RoundOutcome({
   return (
     <div className={styles.outcome}>
       <div className={styles.matchup}>
-        <RoundMove
-          move={playerMove}
-          label={translate('game.playerMove')}
-          result={result}
-        />
+        <RoundMove move={playerMove} label={translate('game.playerMove')} result={result} />
 
         <div className={styles.versus} aria-hidden="true">
           <span>VS</span>
@@ -91,16 +80,10 @@ export function RoundOutcome({
               })}
         </p>
 
-        <p className={styles.explanationDescription}>
-          {translate('game.currentRules')}
-        </p>
+        <p className={styles.explanationDescription}>{translate('game.currentRules')}</p>
       </div>
 
-      <Button
-        variant="primary"
-        className={styles.playAgain}
-        onClick={onPlayAgain}
-      >
+      <Button variant="primary" className={styles.playAgain} onClick={onPlayAgain}>
         <RotateCcw aria-hidden="true" />
         {translate('game.playAgain')}
       </Button>
