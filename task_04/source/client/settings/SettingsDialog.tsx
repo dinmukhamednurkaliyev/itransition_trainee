@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../appearance/components/Button';
 import { IconButton } from '../appearance/components/IconButton';
 import type { Theme } from '../appearance/theme';
-import { defaultMoves, generateMoveName } from '../game/types';
+import { generateMoveName } from '../game/types';
 import type { GameMove } from '../game/types';
 import { AppearanceSettings } from './AppearanceSettings';
 import { GameMovesSettings } from './GameMovesSettings';
@@ -29,7 +29,6 @@ export function SettingsDialog({
   const { t: translate } = useTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
   const [draftMoves, setDraftMoves] = useState(moves);
-  const nextMoveNumber = useRef(defaultMoves.length + 1);
 
   const isConfigurationValid =
     draftMoves.length >= 3 &&
@@ -80,19 +79,11 @@ export function SettingsDialog({
   }
 
   function addMove() {
-    const existingMoveIds = new Set(draftMoves.map((move) => move.id));
-
-    while (existingMoveIds.has(`move-${nextMoveNumber.current}`)) {
-      nextMoveNumber.current += 1;
-    }
-
     const newMove = {
-      id: `move-${nextMoveNumber.current}`,
+      id: crypto.randomUUID(),
       name: generateMoveName(),
       image: null,
     };
-
-    nextMoveNumber.current += 1;
 
     setDraftMoves((currentMoves) => [...currentMoves, newMove]);
   }
