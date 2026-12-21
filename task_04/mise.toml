@@ -50,20 +50,32 @@ description = "Apply safe lint fixes"
 run = "bunx --bun --no-install oxlint --fix ."
 
 # =============================================================================
-# Web development
+# Client
 # =============================================================================
 
-[tasks."development:start"]
-description = "Start the development server"
+[tasks."client:development"]
+description = "Start the client development server"
 run = "bunx --bun --no-install vite"
 
-[tasks."build:production"]
-description = "Build the production application"
+[tasks."client:build"]
+description = "Build the client for production"
 run = "bunx --bun --no-install vite build"
 
-[tasks."preview:production"]
-description = "Preview the production application"
+[tasks."client:preview"]
+description = "Preview the production client build"
 run = "bunx --bun --no-install vite preview"
+
+# =============================================================================
+# Server
+# =============================================================================
+
+[tasks."server:development"]
+description = "Start the server in watch mode"
+run = "bun --watch source/server/main.ts"
+
+[tasks."server:start"]
+description = "Start the application server"
+run = "bun source/server/main.ts"
 
 # =============================================================================
 # Security auditing
@@ -77,10 +89,14 @@ run = "bun audit"
 # Workflow automation
 # =============================================================================
 
+[tasks.development]
+description = "Start the client and server for development"
+depends = ["client:development", "server:development"]
+
 [tasks.fix]
 description = "Apply safe lint fixes and code formatting"
 run = [{ task = "lint:fix" }, { task = "format:apply" }]
 
 [tasks.verify]
 description = "Run complete project validation"
-depends = ["format:check", "analysis:types", "lint:check", "build:production"]
+depends = ["format:check", "analysis:types", "lint:check", "client:build"]
