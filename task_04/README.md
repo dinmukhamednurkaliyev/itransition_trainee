@@ -123,3 +123,31 @@ The planned verification mechanism follows a commit-and-reveal approach:
 The commitment is intended to prevent undetected changes to the computer's selected move.
 
 HMAC verification alone does not prove that moves are selected with a uniform probability distribution.
+
+## Deployment
+
+The application runs as a single Bun web service in production. Bun serves the
+Vite client build from `dist/` and handles the round API on the same origin.
+
+To run production locally:
+
+```sh
+mise run dependencies:verify
+mise run production
+```
+
+Open http://localhost:3000.
+
+The repository-root [render.yaml](../render.yaml) defines a free Render web
+service for `task_04`. To deploy, sign in to the
+[Render Dashboard](https://dashboard.render.com/), create a Blueprint, connect
+this repository on the `main` branch, and approve the free web service.
+
+Render installs the locked dependencies, checks TypeScript types, builds the
+client, and starts Bun using the assigned port. The health check endpoint is
+`/api/health`. Use the public HTTPS address assigned by Render to play the game
+and verify HMAC in the browser.
+
+Unfinished rounds are stored in memory and expire after five minutes. A server
+restart discards unfinished rounds; use a single server instance. Free Render
+services can spin down after inactivity, so the first request may be slower.
