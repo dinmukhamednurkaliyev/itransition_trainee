@@ -13,19 +13,19 @@ export type GameMove = {
 
 export const defaultMoves: GameMove[] = [
   {
-    id: 'rock',
+    id: 'move-1',
     name: 'Rock',
     nameTranslationKey: 'moves.rock',
     image: images.moves.rock,
   },
   {
-    id: 'paper',
+    id: 'move-2',
     name: 'Paper',
     nameTranslationKey: 'moves.paper',
     image: images.moves.paper,
   },
   {
-    id: 'scissors',
+    id: 'move-3',
     name: 'Scissors',
     nameTranslationKey: 'moves.scissors',
     image: images.moves.scissors,

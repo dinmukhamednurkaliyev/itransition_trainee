@@ -10,6 +10,7 @@ import styles from './FairPlay.module.css';
 type FairPlayProperties = {
   preparation: RoundPreparation;
   reveal?: RoundReveal;
+  computerMoveName?: string;
 };
 
 type VerificationState =
@@ -22,7 +23,7 @@ type VerificationState =
     }
   | { status: 'error' };
 
-export function FairPlay({ preparation, reveal }: FairPlayProperties) {
+export function FairPlay({ preparation, reveal, computerMoveName }: FairPlayProperties) {
   const { t: translate } = useTranslation();
   const [verification, setVerification] = useState<VerificationState>({
     status: 'idle',
@@ -98,6 +99,14 @@ export function FairPlay({ preparation, reveal }: FairPlayProperties) {
             <summary className={styles.summary}>{translate('fairPlay.details')}</summary>
 
             <div className={styles.detailsContent}>
+              {computerMoveName !== undefined && (
+                <div className={styles.field}>
+                  <p className={styles.label}>{translate('game.computerMove')}</p>
+
+                  <p className={styles.value}>{computerMoveName}</p>
+                </div>
+              )}
+
               <div className={styles.field}>
                 <p className={styles.label}>{translate('fairPlay.computerMoveId')}</p>
 

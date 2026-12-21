@@ -24,7 +24,7 @@
   "fairPlay": {
     "title": "Fair Play",
     "commitment": "HMAC commitment",
-    "computerMoveId": "Computer move ID",
+    "computerMoveId": "HMAC message (move ID)",
     "secretKey": "Secret key (HEX)",
     "calculatedCommitment": "Calculated HMAC",
     "details": "Verification details",

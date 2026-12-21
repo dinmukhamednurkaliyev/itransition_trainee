@@ -24,7 +24,7 @@
   "fairPlay": {
     "title": "Честная игра",
     "commitment": "Обязательство HMAC",
-    "computerMoveId": "Идентификатор хода компьютера",
+    "computerMoveId": "Сообщение HMAC (ID хода)",
     "secretKey": "Секретный ключ (HEX)",
     "calculatedCommitment": "Вычисленный HMAC",
     "details": "Детали проверки",

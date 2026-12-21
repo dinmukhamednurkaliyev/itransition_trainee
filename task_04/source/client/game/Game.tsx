@@ -9,6 +9,7 @@ import { FairPlay } from './FairPlay';
 import { MoveCard } from './MoveCard';
 import { RoundOutcome } from './RoundOutcome';
 import { getRoundResult } from './rules';
+import { getMoveName } from './types';
 import type { GameMove, RoundResult } from './types';
 import styles from './Game.module.css';
 
@@ -150,6 +151,9 @@ export function Game({ moves }: GameProperties) {
           key={state.preparation.roundId}
           preparation={state.preparation}
           reveal={state.status === 'completed' ? state.reveal : undefined}
+          computerMoveName={
+            state.status === 'completed' ? getMoveName(state.computerMove, translate) : undefined
+          }
         />
       )}
 
