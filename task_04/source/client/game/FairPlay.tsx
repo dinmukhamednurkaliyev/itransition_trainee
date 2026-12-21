@@ -83,14 +83,8 @@ export function FairPlay({ preparation, reveal }: FairPlayProperties) {
           </Button>
 
           {verification.status === 'finished' && (
-            <p
-              className={styles.verification}
-              data-valid={verification.isValid}
-              role="status"
-            >
-              {verification.isValid
-                ? translate('fairPlay.verified')
-                : translate('fairPlay.failed')}
+            <p className={styles.verification} data-valid={verification.isValid} role="status">
+              {verification.isValid ? translate('fairPlay.verified') : translate('fairPlay.failed')}
             </p>
           )}
 
