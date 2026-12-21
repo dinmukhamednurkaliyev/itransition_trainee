@@ -131,14 +131,6 @@ export function Game({ moves }: GameProperties) {
         />
       )}
 
-      {'preparation' in state && (
-        <FairPlay
-          key={state.preparation.roundId}
-          preparation={state.preparation}
-          reveal={state.status === 'completed' ? state.reveal : undefined}
-        />
-      )}
-
       {state.status === 'ready' && (
         <div className={styles.moves}>
           {moves.map((move) => (
@@ -151,6 +143,14 @@ export function Game({ moves }: GameProperties) {
             />
           ))}
         </div>
+      )}
+
+      {'preparation' in state && (
+        <FairPlay
+          key={state.preparation.roundId}
+          preparation={state.preparation}
+          reveal={state.status === 'completed' ? state.reveal : undefined}
+        />
       )}
 
       {state.status === 'completed' && (
