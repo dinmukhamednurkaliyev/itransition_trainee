@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import type { RoundPreparation, RoundReveal } from '../shared/contracts';
 import { prepareRound } from './fair-play';
 
 const roundLifetime = 5 * 60 * 1000;
@@ -12,7 +13,7 @@ type PreparedRound = ReturnType<typeof prepareRound> & {
 
 const preparedRounds = new Map<string, PreparedRound>();
 
-export function createRound(moveIds: readonly string[]) {
+export function createRound(moveIds: readonly string[]): RoundPreparation {
   const roundId = randomUUID();
   const preparedRound = prepareRound(moveIds);
 
@@ -28,7 +29,7 @@ export function createRound(moveIds: readonly string[]) {
   };
 }
 
-export function completeRound(roundId: string, playerMoveId: string) {
+export function completeRound(roundId: string, playerMoveId: string): RoundReveal | null {
   const preparedRound = preparedRounds.get(roundId);
 
   if (!preparedRound) {

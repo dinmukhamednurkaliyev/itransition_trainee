@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["source/server"]
+  "include": ["source/server", "source/shared"]
 }
