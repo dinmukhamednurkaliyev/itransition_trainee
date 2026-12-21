@@ -74,8 +74,8 @@ description = "Start the server in watch mode"
 run = "bun --watch source/server/main.ts"
 
 [tasks."server:start"]
-description = "Start the application server"
-run = "bun source/server/main.ts"
+description = "Start the production application server"
+run = "bun source/server/main.ts --production"
 
 # =============================================================================
 # Security auditing
@@ -92,6 +92,11 @@ run = "bun audit"
 [tasks.development]
 description = "Start the client and server for development"
 depends = ["client:development", "server:development"]
+
+[tasks.production]
+description = "Build the client and start the production application"
+depends = ["client:build"]
+run = { task = "server:start" }
 
 [tasks.fix]
 description = "Apply safe lint fixes and code formatting"

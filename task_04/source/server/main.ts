@@ -1,5 +1,12 @@
 import { completeRound, createRound } from './rounds';
 
+const isProduction = Bun.argv.includes('--production');
+const clientDirectory = `${import.meta.dir}/../../dist`;
+
+if (isProduction && !(await Bun.file(`${clientDirectory}/index.html`).exists())) {
+  throw new Error('Client build not found. Build the client before starting production.');
+}
+
 async function handleCreateRound(request: Request) {
   let requestBody: unknown;
 
@@ -66,8 +73,31 @@ async function handleCompleteRound(request: Request, roundId: string) {
   }
 }
 
+async function serveClientFile(pathname: string): Promise<Response> {
+  const assetPath = pathname.match(/^\/assets\/([a-zA-Z0-9_-][a-zA-Z0-9_.-]*)$/);
+
+  if (pathname !== '/' && !assetPath) {
+    return new Response('Not found.', { status: 404 });
+  }
+
+  const filePath = pathname === '/' ? '/index.html' : pathname;
+  const file = Bun.file(`${clientDirectory}${filePath}`);
+
+  if (!(await file.exists())) {
+    return new Response('Not found.', { status: 404 });
+  }
+
+  return new Response(file, {
+    headers: {
+      'Content-Type': file.type,
+      'Cache-Control': pathname === '/' ? 'no-cache' : 'public, max-age=31536000, immutable',
+    },
+  });
+}
+
 const server = Bun.serve({
-  port: 3000,
+  port: isProduction ? Number(process.env.PORT ?? 3000) : 3000,
+  hostname: isProduction ? '0.0.0.0' : '127.0.0.1',
 
   fetch(request) {
     const url = new URL(request.url);
@@ -104,7 +134,19 @@ const server = Bun.serve({
       return handleCompleteRound(request, roundId);
     }
 
-    if (url.pathname === '/' && request.method === 'GET') {
+    if (url.pathname === '/api/health' && request.method === 'GET') {
+      return Response.json({ status: 'ok' });
+    }
+
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+      return Response.json({ message: 'Not found.' }, { status: 404 });
+    }
+
+    if (isProduction && request.method === 'GET') {
+      return serveClientFile(url.pathname);
+    }
+
+    if (!isProduction && url.pathname === '/' && request.method === 'GET') {
       return Response.json({ status: 'ok' });
     }
 
@@ -112,4 +154,4 @@ const server = Bun.serve({
   },
 });
 
-console.log(`Server is running at ${server.url}`);
+console.log(`Server is running at ${server.url} (${isProduction ? 'production' : 'development'})`);
