@@ -11,9 +11,6 @@
     "playerMove": "Ваш ход",
     "computerMove": "Ход компьютера",
     "playAgain": "Играть снова",
-    "moveBeats": "«{{winner}}» побеждает «{{loser}}»",
-    "sameMove": "Оба выбрали «{{move}}»",
-    "currentRules": "Согласно текущим правилам игры",
     "result": {
       "win": "Вы победили!",
       "lose": "Вы проиграли!",

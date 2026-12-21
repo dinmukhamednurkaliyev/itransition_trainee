@@ -73,23 +73,6 @@
     color: var(--color-text-secondary);
   }
 
-  .explanation {
-    display: grid;
-    gap: var(--spacing-1);
-    text-align: center;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .explanationTitle {
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .explanationDescription {
-    font-size: var(--font-size-small);
-    color: var(--color-text-secondary);
-  }
-
   .playAgain {
     width: 100%;
   }

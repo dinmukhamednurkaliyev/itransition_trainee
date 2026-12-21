@@ -45,9 +45,6 @@ export function RoundOutcome({
 
   const computerResult = result === 'win' ? 'lose' : result === 'lose' ? 'win' : 'draw';
 
-  const winnerMove = result === 'win' ? playerMove : computerMove;
-  const loserMove = result === 'win' ? computerMove : playerMove;
-
   return (
     <div className={styles.outcome}>
       <div className={styles.matchup}>
@@ -66,21 +63,6 @@ export function RoundOutcome({
           label={translate('game.computerMove')}
           result={computerResult}
         />
-      </div>
-
-      <div className={styles.explanation}>
-        <p className={styles.explanationTitle}>
-          {result === 'draw'
-            ? translate('game.sameMove', {
-                move: playerMove.name,
-              })
-            : translate('game.moveBeats', {
-                winner: winnerMove.name,
-                loser: loserMove.name,
-              })}
-        </p>
-
-        <p className={styles.explanationDescription}>{translate('game.currentRules')}</p>
       </div>
 
       <Button variant="primary" className={styles.playAgain} onClick={onPlayAgain}>

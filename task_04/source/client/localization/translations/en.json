@@ -11,9 +11,6 @@
     "playerMove": "Your move",
     "computerMove": "Computer move",
     "playAgain": "Play again",
-    "moveBeats": "{{winner}} beats {{loser}}",
-    "sameMove": "Both chose {{move}}",
-    "currentRules": "According to the current game rules",
     "result": {
       "win": "You win!",
       "lose": "You lose!",
