@@ -20,18 +20,9 @@
     width: 100%;
   }
 
-  .commitment {
-    display: grid;
-    gap: var(--spacing-2);
+  .playAgain {
     width: 100%;
-    max-width: 36rem;
-    text-align: center;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-caption);
-  }
-
-  .commitment code {
-    overflow-wrap: anywhere;
+    max-width: 30rem;
   }
 
   .mode {
@@ -68,6 +59,11 @@
 
     .title {
       font-size: var(--font-size-heading);
+    }
+
+    .playAgain {
+      width: auto;
+      min-width: 12rem;
     }
   }
 }

@@ -7,7 +7,6 @@
     "completingRound": "Revealing computer move...",
     "roundError": "Unable to complete the round",
     "retry": "Try again",
-    "commitment": "HMAC commitment",
     "playerMove": "Your move",
     "computerMove": "Computer move",
     "playAgain": "Play again",
@@ -21,6 +20,21 @@
       "lose": "Loser",
       "draw": "Draw"
     }
+  },
+  "fairPlay": {
+    "title": "Fair Play",
+    "commitment": "HMAC commitment",
+    "computerMoveId": "Computer move ID",
+    "secretKey": "Secret key (HEX)",
+    "calculatedCommitment": "Calculated HMAC",
+    "details": "Verification details",
+    "verify": "Verify HMAC",
+    "verifying": "Verifying...",
+    "verified": "Verification passed",
+    "failed": "HMAC does not match",
+    "error": "Unable to verify HMAC",
+    "pending": "The computer has committed to its move.",
+    "revealed": "Verify that the computer did not change its move."
   },
   "moves": {
     "rock": "Rock",

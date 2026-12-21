@@ -1,9 +1,11 @@
+import { RotateCcw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { RoundPreparation, RoundReveal } from '../../shared/contracts';
 import { Button } from '../appearance/components/Button';
 import { completeRound, createRound } from './api';
+import { FairPlay } from './FairPlay';
 import { MoveCard } from './MoveCard';
 import { RoundOutcome } from './RoundOutcome';
 import { getRoundResult } from './rules';
@@ -121,12 +123,20 @@ export function Game({ moves }: GameProperties) {
         </h2>
       </div>
 
-      {'preparation' in state && (
-        <div className={styles.commitment}>
-          <p>{translate('game.commitment')}</p>
+      {state.status === 'completed' && (
+        <RoundOutcome
+          playerMove={state.playerMove}
+          computerMove={state.computerMove}
+          result={state.result}
+        />
+      )}
 
-          <code>{state.preparation.commitment}</code>
-        </div>
+      {'preparation' in state && (
+        <FairPlay
+          key={state.preparation.roundId}
+          preparation={state.preparation}
+          reveal={state.status === 'completed' ? state.reveal : undefined}
+        />
       )}
 
       {state.status === 'ready' && (
@@ -144,12 +154,10 @@ export function Game({ moves }: GameProperties) {
       )}
 
       {state.status === 'completed' && (
-        <RoundOutcome
-          playerMove={state.playerMove}
-          computerMove={state.computerMove}
-          result={state.result}
-          onPlayAgain={startNextRound}
-        />
+        <Button variant="primary" className={styles.playAgain} onClick={startNextRound}>
+          <RotateCcw aria-hidden="true" />
+          {translate('game.playAgain')}
+        </Button>
       )}
 
       {state.status === 'error' && (

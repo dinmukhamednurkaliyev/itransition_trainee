@@ -1,7 +1,6 @@
-import { ArrowLeft, ArrowRight, Equal, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Equal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '../appearance/components/Button';
 import { images } from '../appearance/images/images';
 import type { GameMove, RoundResult } from './types';
 import styles from './RoundOutcome.module.css';
@@ -32,15 +31,9 @@ type RoundOutcomeProperties = {
   playerMove: GameMove;
   computerMove: GameMove;
   result: RoundResult;
-  onPlayAgain: () => void;
 };
 
-export function RoundOutcome({
-  playerMove,
-  computerMove,
-  result,
-  onPlayAgain,
-}: RoundOutcomeProperties) {
+export function RoundOutcome({ playerMove, computerMove, result }: RoundOutcomeProperties) {
   const { t: translate } = useTranslation();
 
   const computerResult = result === 'win' ? 'lose' : result === 'lose' ? 'win' : 'draw';
@@ -64,11 +57,6 @@ export function RoundOutcome({
           result={computerResult}
         />
       </div>
-
-      <Button variant="primary" className={styles.playAgain} onClick={onPlayAgain}>
-        <RotateCcw aria-hidden="true" />
-        {translate('game.playAgain')}
-      </Button>
     </div>
   );
 }
