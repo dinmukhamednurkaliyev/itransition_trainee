@@ -95,8 +95,7 @@ depends = ["client:development", "server:development"]
 
 [tasks.production]
 description = "Build the client and start the production application"
-depends = ["client:build"]
-run = { task = "server:start" }
+run = [{ task = "client:build" }, { task = "server:start" }]
 
 [tasks.fix]
 description = "Apply safe lint fixes and code formatting"

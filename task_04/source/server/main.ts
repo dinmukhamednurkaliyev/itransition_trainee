@@ -154,4 +154,5 @@ const server = Bun.serve({
   },
 });
 
-console.log(`Server is running at ${server.url} (${isProduction ? 'production' : 'development'})`);
+const mode = isProduction ? 'production' : 'development';
+console.log(`Server is running at ${server.url} (${mode})`);
