@@ -4,18 +4,28 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '../appearance/components/Button';
 import { IconButton } from '../appearance/components/IconButton';
+import type { Theme } from '../appearance/theme';
 import { generateMoveName } from '../game/types';
 import type { GameMove } from '../game/types';
+import { AppearanceSettings } from './AppearanceSettings';
 import { GameMovesSettings } from './GameMovesSettings';
 import styles from './SettingsDialog.module.css';
 
 type SettingsDialogProperties = {
   moves: GameMove[];
+  theme: Theme;
+  onThemeChange: (theme: Theme) => void;
   onApply: (moves: GameMove[]) => void;
   onClose: () => void;
 };
 
-export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProperties) {
+export function SettingsDialog({
+  moves,
+  theme,
+  onThemeChange,
+  onApply,
+  onClose,
+}: SettingsDialogProperties) {
   const { t: translate } = useTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
   const [draftMoves, setDraftMoves] = useState(moves);
@@ -48,7 +58,7 @@ export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProper
     setDraftMoves((currentMoves) =>
       currentMoves.map((move) => {
         if (move.id === moveId) {
-          return { ...move, name: newName };
+          return { ...move, name: newName, nameTranslationKey: undefined };
         }
 
         return move;
@@ -119,6 +129,8 @@ export function SettingsDialog({ moves, onApply, onClose }: SettingsDialogProper
       </header>
 
       <div className={styles.content}>
+        <AppearanceSettings theme={theme} onThemeChange={onThemeChange} />
+
         <GameMovesSettings
           moves={draftMoves}
           onRename={renameMove}

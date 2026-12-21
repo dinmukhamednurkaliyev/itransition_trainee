@@ -43,6 +43,12 @@
   },
   "settings": {
     "title": "Настройки",
+    "appearance": "Внешний вид",
+    "appearanceDescription": "Изменения языка и темы применяются сразу.",
+    "language": "Язык",
+    "theme": "Тема",
+    "lightTheme": "Светлая",
+    "darkTheme": "Тёмная",
     "gameMoves": "Игровые ходы",
     "gameMovesDescription": "Управляйте ходами, их названиями, изображениями и порядком.",
     "moveName": "Название хода",

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { IconButton } from '../appearance/components/IconButton';
 import { TextInput } from '../appearance/components/TextInput';
 import { images } from '../appearance/images/images';
-import { defaultMoves } from '../game/types';
+import { defaultMoves, getMoveName } from '../game/types';
 import type { GameMove } from '../game/types';
 import styles from './MoveEditor.module.css';
 
@@ -28,6 +28,7 @@ export function MoveEditor({
   onRemove,
 }: MoveEditorProperties) {
   const { t: translate } = useTranslation();
+  const moveName = getMoveName(move, translate);
   const fileInput = useRef<HTMLInputElement>(null);
   const dragHandle = useRef<HTMLButtonElement>(null);
 
@@ -59,7 +60,7 @@ export function MoveEditor({
       <IconButton
         ref={dragHandle}
         icon={GripVertical}
-        label={`${translate('settings.reorderMove')}: ${move.name}`}
+        label={`${translate('settings.reorderMove')}: ${moveName}`}
         className={styles.dragHandle}
       />
 
@@ -69,7 +70,7 @@ export function MoveEditor({
         {hasCustomImage && (
           <IconButton
             icon={X}
-            label={`${translate('settings.removeImage')}: ${move.name}`}
+            label={`${translate('settings.removeImage')}: ${moveName}`}
             tone="danger"
             size="compact"
             className={styles.removeImage}
@@ -81,7 +82,7 @@ export function MoveEditor({
       <TextInput
         className={styles.name}
         aria-label={`${translate('settings.moveName')} ${index + 1}`}
-        value={move.name}
+        value={moveName}
         onChange={(event) => onRename(move.id, event.target.value)}
       />
 
@@ -103,13 +104,13 @@ export function MoveEditor({
 
       <IconButton
         icon={ImagePlus}
-        label={`${translate('settings.moveImage')}: ${move.name}`}
+        label={`${translate('settings.moveImage')}: ${moveName}`}
         onClick={() => fileInput.current?.click()}
       />
 
       <IconButton
         icon={Trash2}
-        label={`${translate('settings.removeMove')}: ${move.name}`}
+        label={`${translate('settings.removeMove')}: ${moveName}`}
         tone="danger"
         disabled={!canRemove}
         onClick={() => onRemove(move.id)}

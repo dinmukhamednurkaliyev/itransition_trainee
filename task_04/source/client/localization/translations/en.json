@@ -43,6 +43,12 @@
   },
   "settings": {
     "title": "Settings",
+    "appearance": "Appearance",
+    "appearanceDescription": "Language and theme changes take effect immediately.",
+    "language": "Language",
+    "theme": "Theme",
+    "lightTheme": "Light",
+    "darkTheme": "Dark",
     "gameMoves": "Game moves",
     "gameMovesDescription": "Manage moves, their names, images and order.",
     "moveName": "Move name",

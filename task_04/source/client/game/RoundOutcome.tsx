@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Equal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { images } from '../appearance/images/images';
+import { getMoveName } from './types';
 import type { GameMove, RoundResult } from './types';
 import styles from './RoundOutcome.module.css';
 
@@ -20,7 +21,7 @@ function RoundMove({ move, label, result }: RoundMoveProperties) {
 
       <img className={styles.image} src={move.image ?? images.moves.unknown} alt="" />
 
-      <p className={styles.name}>{move.name}</p>
+      <p className={styles.name}>{getMoveName(move, translate)}</p>
 
       <p className={styles.status}>{translate(`game.moveStatus.${result}`)}</p>
     </div>
