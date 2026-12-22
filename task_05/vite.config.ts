@@ -1,7 +1,21 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
 export default defineConfig({
+  root: 'source/client',
+  envDir: '../..',
+  publicDir: '../../public',
   plugins: [react()],
-})
+  clearScreen: false,
+
+  build: {
+    outDir: '../../dist',
+    emptyOutDir: true,
+  },
+
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+});
