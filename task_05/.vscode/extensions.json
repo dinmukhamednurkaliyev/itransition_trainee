@@ -1,0 +1,4 @@
+{
+  "recommendations": ["editorconfig.editorconfig", "oxc.oxc-vscode"],
+  "unwantedRecommendations": ["esbenp.prettier-vscode"]
+}

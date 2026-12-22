@@ -1,7 +1,90 @@
-
 # ==============================================================================
 # Tool versions
 # ==============================================================================
 
 [tools]
 node = "26.15.0"
+
+# ==============================================================================
+# Dependency management
+# ==============================================================================
+
+[tasks."dependencies:install"]
+description = "Install project dependencies"
+run = "npm install"
+
+[tasks."dependencies:verify"]
+description = "Install dependencies without modifying the lockfile"
+run = "npm ci"
+
+[tasks."dependencies:outdated"]
+description = "List outdated dependencies"
+run = "npm outdated"
+
+# ==============================================================================
+# Code formatting
+# ==============================================================================
+
+[tasks."format:check"]
+description = "Check code formatting"
+run = "npm exec --no -- oxfmt --check ."
+
+[tasks."format:apply"]
+description = "Apply code formatting"
+run = "npm exec --no -- oxfmt ."
+
+# ==============================================================================
+# Static analysis
+# ==============================================================================
+
+[tasks."analysis:types"]
+description = "Check TypeScript types"
+run = "npm exec --no -- tsc --build"
+
+[tasks."lint:check"]
+description = "Check source code quality"
+run = "npm exec --no -- oxlint --deny-warnings ."
+
+[tasks."lint:fix"]
+description = "Apply safe lint fixes"
+run = "npm exec --no -- oxlint --fix ."
+
+# ==============================================================================
+# Client development
+# ==============================================================================
+
+[tasks."client:development"]
+description = "Start the client development server"
+run = "npm run dev"
+
+[tasks."client:build"]
+description = "Build the client for production"
+run = "npm exec --no -- vite build"
+
+[tasks."client:preview"]
+description = "Preview the production client build"
+run = "npm run preview"
+
+# ==============================================================================
+# Security auditing
+# ==============================================================================
+
+[tasks."security:audit"]
+description = "Audit project dependencies"
+run = "npm audit"
+
+# ==============================================================================
+# Workflow automation
+# ==============================================================================
+
+[tasks.development]
+description = "Start the development environment"
+depends = ["client:development"]
+
+[tasks.fix]
+description = "Apply lint fixes and code formatting"
+run = [{ task = "lint:fix" }, { task = "format:apply" }]
+
+[tasks.verify]
+description = "Run complete project validation"
+depends = ["format:check", "analysis:types", "lint:check", "client:build"]
