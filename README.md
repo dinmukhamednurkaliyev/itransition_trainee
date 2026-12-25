@@ -14,3 +14,4 @@ Personal repository for the Itransition training program.
 | [02](./task_02) | File Processing and SHA3-256 Hashing      | Completed   |
 | [03](./task_03) | Least Common Multiple HTTP API            | Completed   |
 | [04](./task_04) | Configurable Rock Paper Scissors Web Game | In Progress |
+| [05](./task_05) | User Registration and Account Management  | In Progress |
