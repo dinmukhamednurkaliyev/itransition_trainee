@@ -78,7 +78,6 @@ run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts
 description = "Start the server without watch mode"
 run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
 
-
 # ==============================================================================
 # Database management
 # ==============================================================================
@@ -104,7 +103,6 @@ run = "pg_ctl -D .postgresql status"
 description = "Connect to the local PostgreSQL server"
 interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
-
 
 # ==============================================================================
 # Security auditing
