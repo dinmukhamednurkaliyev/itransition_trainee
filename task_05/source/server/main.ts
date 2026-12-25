@@ -1,12 +1,26 @@
 import express from 'express';
+import { serverConfiguration } from './configuration.js';
+
+// =============================================================================
+// Application
+// =============================================================================
 
 const app = express();
-const port = 3000;
+
+// =============================================================================
+// Health endpoint
+// =============================================================================
 
 app.get('/api/health', (_request, response) => {
   response.json({ status: 'ok' });
 });
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Server listening on http://127.0.0.1:${port}`);
+// =============================================================================
+// Server startup
+// =============================================================================
+
+const { host, port } = serverConfiguration;
+
+app.listen(port, host, () => {
+  console.log(`Server listening on http://${host}:${port}`);
 });
