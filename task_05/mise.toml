@@ -99,10 +99,15 @@ run = "pg_ctl -D .postgresql -m fast -w stop"
 description = "Check the local PostgreSQL server status"
 run = "pg_ctl -D .postgresql status"
 
-[tasks."database:connect"]
-description = "Connect to the local PostgreSQL server"
+[tasks."database:admin"]
+description = "Connect to PostgreSQL as the cluster administrator"
 interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
+
+[tasks."database:connect"]
+description = "Connect to the application database"
+interactive = true
+run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_management"
 
 # ==============================================================================
 # Security auditing

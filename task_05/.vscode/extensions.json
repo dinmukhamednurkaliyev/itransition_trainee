@@ -1,4 +1,4 @@
 {
-  "recommendations": ["editorconfig.editorconfig", "oxc.oxc-vscode"],
+  "recommendations": ["editorconfig.editorconfig", "oxc.oxc-vscode", "ms-ossdata.vscode-pgsql"],
   "unwantedRecommendations": ["esbenp.prettier-vscode"]
 }
