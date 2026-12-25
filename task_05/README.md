@@ -14,11 +14,11 @@ Authentication establishes a user's identity and grants access to protected appl
 
 ### User Status
 
-| Status     | Description                                                    |
-| ---------- | -------------------------------------------------------------- |
-| Unverified | Registered, but the email address has not been confirmed.      |
-| Active     | The email address has been confirmed.                          |
-| Blocked    | Access to the application is prohibited.                        |
+| Status     | Description                                               |
+| ---------- | --------------------------------------------------------- |
+| Unverified | Registered, but the email address has not been confirmed. |
+| Active     | The email address has been confirmed.                     |
+| Blocked    | Access to the application is prohibited.                  |
 
 Both unverified and active users may sign in and manage accounts. A blocked user cannot sign in or continue using protected functionality.
 
