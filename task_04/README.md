@@ -4,18 +4,13 @@
 
 Develop a single-player web game based on Rock Paper Scissors with configurable moves, nontransitive game rules, and cryptographically verifiable fairness.
 
-The application allows players to customize the available moves and play against the computer.
+The application allows players to customize the available moves, play against the computer, and verify that the computer did not change its move after the player's selection.
 
 ## Definitions
 
 ### Rock Paper Scissors
 
-Rock Paper Scissors is a game in which two participants independently select one of three moves.
-
-- Rock defeats Scissors.
-- Paper defeats Rock.
-- Scissors defeats Paper.
-- Identical moves result in a draw.
+Rock Paper Scissors is a game in which two participants independently select one of three moves. Each move defeats one of the remaining moves and loses against the other. Identical moves result in a draw.
 
 ### Nontransitive Relation
 
@@ -29,13 +24,17 @@ Scissors defeats Paper.
 Paper defeats Rock.
 ```
 
-This relationship creates a cyclic system without a universally dominant move.
+This cyclic relationship has no universally dominant move.
 
 ### HMAC
 
-Hash-based Message Authentication Code (HMAC) is a cryptographic mechanism that combines a secret key with a hash function.
+A hash-based message authentication code (HMAC) combines a secret key with a cryptographic hash function to produce an authentication code.
 
-In this application, HMAC is intended to allow the computer to commit to its move before the player makes a selection.
+In this game, HMAC allows the computer to commit to its move before the player makes a selection.
+
+### Commit and Reveal
+
+Commit and reveal is a mechanism in which a participant publishes a commitment to a hidden value and subsequently reveals the original value and the information needed to verify the commitment.
 
 ## Requirements
 
@@ -43,8 +42,7 @@ In this application, HMAC is intended to allow the computer to commit to its mov
 
 - Implement a single-player web application.
 - Make the application accessible without registration or authentication.
-- Use a CSS framework.
-- Design the interface to resemble a game.
+- Provide an interface appropriate for a game.
 - Open the application with the default Rock, Paper, and Scissors configuration.
 
 ### Game Configuration
@@ -56,7 +54,7 @@ In this application, HMAC is intended to allow the computer to commit to its mov
 - Generate meaningful random names for newly added moves.
 - Allow players to reorder moves using drag and drop.
 - Determine winning relationships based on move order.
-- Preserve nontransitive game rules.
+- Preserve nontransitive game rules for every valid configuration.
 
 ### Gameplay
 
@@ -64,16 +62,17 @@ In this application, HMAC is intended to allow the computer to commit to its mov
 - Reveal the computer's move after the player's selection.
 - Display the round result.
 - Support win, loss, and draw outcomes.
-- Allow the player to verify that the computer has not changed its move after the player made a selection.
+- Allow the player to verify the computer's original move.
 
 ### Fairness
 
-- Use HMAC to provide verifiable computer move commitment.
+- Use HMAC to commit to the computer's move before the player makes a selection.
+- Reveal the computer's move and secret key after the player makes a selection.
 - Make the verification mechanism accessible to the player.
 
-### Optional Help Assistant
+### Optional Functionality
 
-Implement a help assistant that answers questions about the game in natural language.
+Provide an optional AI help assistant that answers questions about the game in natural language.
 
 Example questions:
 
@@ -87,8 +86,7 @@ If implemented, the help assistant must be included in the same application rath
 
 The assignment does not require:
 
-- User registration.
-- User authentication.
+- User registration or authentication.
 - Game statistics.
 - Persistent game state.
 
@@ -102,15 +100,13 @@ The default configuration contains three moves:
 | Paper    | Rock     | Scissors |
 | Scissors | Paper    | Rock     |
 
-The planned generalized rule uses an ordered collection containing an odd number of moves.
+The generalized rule applies to an ordered collection containing any odd number of moves greater than or equal to three.
 
-Each move defeats half of the remaining moves and loses against the other half.
-
-Selecting identical moves results in a draw.
+Each move defeats half of the remaining moves and loses against the other half. Selecting identical moves results in a draw.
 
 ## Fairness Verification
 
-The planned verification mechanism follows a commit-and-reveal approach:
+The game follows a commit-and-reveal procedure:
 
 1. The computer selects a move and generates a secret key.
 2. The computer calculates an HMAC of its move.
@@ -120,34 +116,20 @@ The planned verification mechanism follows a commit-and-reveal approach:
 6. The round result is calculated.
 7. The player can independently verify the commitment.
 
-The commitment is intended to prevent undetected changes to the computer's selected move.
+The commitment prevents undetected changes to the computer's committed move. HMAC verification alone does not establish that moves are selected with a uniform probability distribution.
 
-HMAC verification alone does not prove that moves are selected with a uniform probability distribution.
+## Submission
 
-## Deployment
+Include a recorded video demonstrating the application.
 
-The application runs as a single Bun web service in production. Bun serves the
-Vite client build from `dist/` and handles the round API on the same origin.
+### Video Demonstration
 
-To run production locally:
+The video should demonstrate the core functionality:
 
-```sh
-mise run dependencies:verify
-mise run production
-```
-
-Open http://localhost:3000.
-
-The repository-root [render.yaml](../render.yaml) defines a free Render web
-service for `task_04`. To deploy, sign in to the
-[Render Dashboard](https://dashboard.render.com/), create a Blueprint, connect
-this repository on the `main` branch, and approve the free web service.
-
-Render installs the locked dependencies, checks TypeScript types, builds the
-client, and starts Bun using the assigned port. The health check endpoint is
-`/api/health`. Use the public HTTPS address assigned by Render to play the game
-and verify HMAC in the browser.
-
-Unfinished rounds are stored in memory and expire after five minutes. A server
-restart discards unfinished rounds; use a single server instance. Free Render
-services can spin down after inactivity, so the first request may be slower.
+- Playing with the default Rock, Paper, and Scissors configuration.
+- Configuring a different valid odd number of moves.
+- Generating and customizing move names.
+- Reordering moves and applying the updated game rules.
+- Completing rounds and displaying their results.
+- Viewing the HMAC commitment before selecting a move.
+- Revealing the computer's move and secret key and verifying the commitment after a round.

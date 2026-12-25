@@ -1,4 +1,4 @@
-# Task 02 - File Processing and SHA3-256 Hashing
+# Task 02 — File Processing and SHA3-256 Hashing
 
 ## Overview
 
@@ -8,7 +8,7 @@ Process a collection of 256 binary data files, calculate their cryptographic has
 
 ### Cryptographic Hash
 
-A cryptographic hash is a fixed-length representation of input data produced by a cryptographic hash function.
+A cryptographic hash is a fixed-length digest produced from input data by a cryptographic hash function.
 
 ### SHA3-256
 
@@ -16,7 +16,7 @@ SHA3-256 is a cryptographic hash function that produces a 256-bit digest, common
 
 ### Sorting Key
 
-The sorting key of a hexadecimal hash is calculated by converting each hexadecimal digit to its decimal value, adding one, and multiplying all resulting values.
+The sorting key of a hexadecimal hash is calculated by converting each hexadecimal digit to its decimal value, adding one to each value, and multiplying the resulting values.
 
 For example, the sorting key of `a0f` is:
 
@@ -26,40 +26,26 @@ For example, the sorting key of `a0f` is:
 
 ## Requirements
 
-- Process exactly 256 `.data` files.
-- Read the original binary contents of each file.
-- Calculate a SHA3-256 hash for every file.
-- Represent each hash as a hexadecimal string.
-- Calculate the sorting key for every hash.
-- Sort the hashes in ascending order of their sorting keys.
-- Concatenate the sorted hexadecimal hashes without separators.
-- Append the lowercase registration email.
-- Calculate the SHA3-256 hash of the combined string.
-- Output the final hexadecimal hash.
-
-## Input and Output
-
 ### Input
 
-- A directory containing 256 `.data` files.
-- The participant's registration email passed as a command-line argument.
+- Process exactly 256 `.data` files from the provided collection.
+- Read the original binary contents of each file.
+- Use the participant's registration email provided as a command-line argument.
+
+### Hash Calculation
+
+- Calculate a SHA3-256 hash for every file.
+- Represent each hash as a hexadecimal string.
+- Calculate the sorting key of every hash according to the defined rule.
+- Preserve the precision of sorting key calculations.
+
+### Sorting and Final Hash
+
+- Sort the hashes in ascending order of their sorting keys.
+- Concatenate the sorted hexadecimal hashes without separators.
+- Append the lowercase registration email to the concatenated string.
+- Calculate the SHA3-256 hash of the combined string.
 
 ### Output
 
-A 64-character hexadecimal SHA3-256 hash.
-
-## Implementation
-
-The solution consists of the following processing stages:
-
-1. Read the data files.
-2. Calculate individual SHA3-256 hashes.
-3. Calculate numerical sorting keys.
-4. Sort the hashes.
-5. Concatenate the sorted hashes.
-6. Append the normalized email.
-7. Calculate and print the final hash.
-
-JavaScript `BigInt` is used for sorting key calculations to avoid precision loss when multiplying large integers.
-
-The implementation uses built-in Node.js modules without external dependencies.
+- Output the final 64-character hexadecimal SHA3-256 hash.
