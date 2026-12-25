@@ -66,6 +66,18 @@ description = "Preview the production client build"
 run = "npm run preview"
 
 # ==============================================================================
+# Server development
+# ==============================================================================
+
+[tasks."server:development"]
+description = "Start the server in watch mode"
+run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts"
+
+[tasks."server:start"]
+description = "Start the server without watch mode"
+run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
+
+# ==============================================================================
 # Security auditing
 # ==============================================================================
 
@@ -79,7 +91,7 @@ run = "npm audit"
 
 [tasks.development]
 description = "Start the development environment"
-depends = ["client:development"]
+depends = ["client:development", "server:development"]
 
 [tasks.fix]
 description = "Apply lint fixes and code formatting"
