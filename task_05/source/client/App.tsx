@@ -1,20 +1,20 @@
 import { useState } from 'react';
 
 // =============================================================================
-// Connection state
+// Server check state
 // =============================================================================
 
-type ConnectionStatus = 'idle' | 'loading' | 'success' | 'error';
+type ServerCheckStatus = 'unchecked' | 'checking' | 'passed' | 'failed';
 
 // =============================================================================
 // Application
 // =============================================================================
 
 export default function App() {
-  const [status, setStatus] = useState<ConnectionStatus>('idle');
+  const [serverCheckStatus, setServerCheckStatus] = useState<ServerCheckStatus>('unchecked');
 
-  async function checkServer() {
-    setStatus('loading');
+  async function checkServerHealth() {
+    setServerCheckStatus('checking');
 
     try {
       const response = await fetch('/api/health');
@@ -23,9 +23,9 @@ export default function App() {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      setStatus('success');
+      setServerCheckStatus('passed');
     } catch {
-      setStatus('error');
+      setServerCheckStatus('failed');
     }
   }
 
@@ -37,21 +37,21 @@ export default function App() {
       <button
         type="button"
         className="btn btn-primary"
-        disabled={status === 'loading'}
-        onClick={checkServer}
+        disabled={serverCheckStatus === 'checking'}
+        onClick={checkServerHealth}
       >
-        {status === 'loading' ? 'Checking...' : 'Check server'}
+        {serverCheckStatus === 'checking' ? 'Checking...' : 'Check server'}
       </button>
 
-      {status === 'success' && (
+      {serverCheckStatus === 'passed' && (
         <div className="alert alert-success mt-3" role="status">
           Server is available.
         </div>
       )}
 
-      {status === 'error' && (
+      {serverCheckStatus === 'failed' && (
         <div className="alert alert-danger mt-3" role="alert">
-          Unable to connect to the server.
+          Server health check failed.
         </div>
       )}
     </main>
