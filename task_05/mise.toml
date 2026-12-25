@@ -78,6 +78,34 @@ run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts
 description = "Start the server without watch mode"
 run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
 
+
+# ==============================================================================
+# Database management
+# ==============================================================================
+
+[tasks."database:initialize"]
+description = "Initialize the local PostgreSQL cluster"
+interactive = true
+run = "initdb -D .postgresql -U postgres -A scram-sha-256 -W --encoding=UTF8"
+
+[tasks."database:start"]
+description = "Start the local PostgreSQL server"
+run = 'pg_ctl -D .postgresql -l .postgresql/server.log -o "-h 127.0.0.1 -p 5432" -w start'
+
+[tasks."database:stop"]
+description = "Stop the local PostgreSQL server"
+run = "pg_ctl -D .postgresql -m fast -w stop"
+
+[tasks."database:status"]
+description = "Check the local PostgreSQL server status"
+run = "pg_ctl -D .postgresql status"
+
+[tasks."database:connect"]
+description = "Connect to the local PostgreSQL server"
+interactive = true
+run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
+
+
 # ==============================================================================
 # Security auditing
 # ==============================================================================
