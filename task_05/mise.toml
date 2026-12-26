@@ -110,6 +110,22 @@ interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_management"
 
 # ==============================================================================
+# Database migrations
+# ==============================================================================
+
+[tasks."database:migration:generate"]
+description = "Generate database migrations from the schema"
+run = "npm exec --no -- drizzle-kit generate"
+
+[tasks."database:migration:apply"]
+description = "Apply pending database migrations"
+run = "npm exec --no -- drizzle-kit migrate"
+
+[tasks."database:migration:check"]
+description = "Check database migration history consistency"
+run = "npm exec --no -- drizzle-kit check"
+
+# ==============================================================================
 # Application development
 # ==============================================================================
 
