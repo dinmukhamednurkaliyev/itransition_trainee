@@ -117,19 +117,3 @@ The game follows a commit-and-reveal procedure:
 7. The player can independently verify the commitment.
 
 The commitment prevents undetected changes to the computer's committed move. HMAC verification alone does not establish that moves are selected with a uniform probability distribution.
-
-## Submission
-
-Include a recorded video demonstrating the application.
-
-### Video Demonstration
-
-The video should demonstrate the core functionality:
-
-- Playing with the default Rock, Paper, and Scissors configuration.
-- Configuring a different valid odd number of moves.
-- Generating and customizing move names.
-- Reordering moves and applying the updated game rules.
-- Completing rounds and displaying their results.
-- Viewing the HMAC commitment before selecting a move.
-- Revealing the computer's move and secret key and verifying the commitment after a round.
