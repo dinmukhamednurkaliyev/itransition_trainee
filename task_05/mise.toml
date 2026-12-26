@@ -39,7 +39,7 @@ run = "npm exec --no -- oxfmt ."
 # ==============================================================================
 
 [tasks."analysis:types"]
-description = "Check TypeScript types"
+description = "Check client, server, and tooling TypeScript types"
 run = "npm exec --no -- tsc --build"
 
 [tasks."lint:check"]
@@ -47,7 +47,7 @@ description = "Check source code quality"
 run = "npm exec --no -- oxlint --deny-warnings ."
 
 [tasks."lint:fix"]
-description = "Apply safe lint fixes"
+description = "Apply lint fixes"
 run = "npm exec --no -- oxlint --fix ."
 
 # ==============================================================================
@@ -110,6 +110,23 @@ interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_management"
 
 # ==============================================================================
+# Application development
+# ==============================================================================
+
+[tasks."development:start"]
+description = "Start the client and server development environment"
+alias = ["development"]
+depends = ["client:development", "server:development"]
+
+[tasks."build:production"]
+description = "Build the production client application"
+depends = ["client:build"]
+
+[tasks."preview:production"]
+description = "Preview the production client application"
+depends = ["client:preview"]
+
+# ==============================================================================
 # Security auditing
 # ==============================================================================
 
@@ -121,14 +138,10 @@ run = "npm audit"
 # Workflow automation
 # ==============================================================================
 
-[tasks.development]
-description = "Start the development environment"
-depends = ["client:development", "server:development"]
-
 [tasks.fix]
 description = "Apply lint fixes and code formatting"
 run = [{ task = "lint:fix" }, { task = "format:apply" }]
 
 [tasks.verify]
 description = "Run complete project validation"
-depends = ["format:check", "analysis:types", "lint:check", "client:build"]
+depends = ["format:check", "analysis:types", "lint:check", "build:production"]
