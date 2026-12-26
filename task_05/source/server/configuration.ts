@@ -8,6 +8,14 @@ export const serverConfiguration = {
 } as const;
 
 // =============================================================================
+// Database configuration
+// =============================================================================
+
+export const databaseConfiguration = {
+  connectionString: requireEnvironmentVariable('DATABASE_URL'),
+} as const;
+
+// =============================================================================
 // Configuration validation
 // =============================================================================
 
@@ -19,4 +27,14 @@ function parsePort(value: string): number {
   }
 
   return port;
+}
+
+function requireEnvironmentVariable(name: string): string {
+  const value = process.env[name];
+
+  if (value === undefined || value.trim() === '') {
+    throw new Error(`Environment variable ${name} is required.`);
+  }
+
+  return value;
 }
