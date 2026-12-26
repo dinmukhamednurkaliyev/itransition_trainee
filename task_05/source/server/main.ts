@@ -1,5 +1,6 @@
 import express from 'express';
 import { serverConfiguration } from './configuration.js';
+import { databasePool } from './database.js';
 
 // =============================================================================
 // Application
@@ -11,8 +12,14 @@ const app = express();
 // Health endpoint
 // =============================================================================
 
-app.get('/api/health', (_request, response) => {
-  response.json({ status: 'ok' });
+app.get('/api/health', async (_request, response) => {
+  try {
+    await databasePool.query('SELECT 1');
+
+    response.json({ status: 'ok' });
+  } catch {
+    response.status(503).json({ status: 'unavailable' });
+  }
 });
 
 // =============================================================================
