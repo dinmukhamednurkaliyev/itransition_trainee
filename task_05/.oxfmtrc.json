@@ -7,5 +7,5 @@
   "semi": true,
   "trailingComma": "all",
   "endOfLine": "lf",
-  "ignorePatterns": ["package-lock.json", "mise.lock"]
+  "ignorePatterns": ["package-lock.json", "mise.lock", ".postgresql/**"]
 }

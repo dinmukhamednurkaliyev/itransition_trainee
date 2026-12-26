@@ -1,8 +1,26 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [".postgresql/**"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["source/client/**/*"],
+      "env": {
+        "browser": true
+      }
+    },
+    {
+      "files": ["source/server/**/*", "vite.config.ts"],
+      "env": {
+        "node": true
+      }
+    }
+  ]
 }
