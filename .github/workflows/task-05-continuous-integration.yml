@@ -1,0 +1,76 @@
+# ==============================================================================
+# Workflow configuration
+# ==============================================================================
+
+name: Task 05 — Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'task_05/**'
+      - '.github/workflows/task-05-continuous-integration.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'task_05/**'
+      - '.github/workflows/task-05-continuous-integration.yml'
+  workflow_dispatch:
+
+# ==============================================================================
+# Security and execution control
+# ==============================================================================
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: task_05
+
+jobs:
+  # ============================================================================
+  # Source validation
+  # ============================================================================
+
+  validate-source:
+    name: Validate Task 05 source code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    env:
+      MISE_DISABLE_TOOLS: postgres
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up development environment
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          working_directory: task_05
+          cache: false
+
+      - name: Install project dependencies
+        run: mise run dependencies:verify
+
+      - name: Validate project
+        id: project-validation
+        run: mise run verify
+
+      - name: Show formatting differences
+        if: ${{ failure() && steps.project-validation.outcome == 'failure' }}
+        run: |
+          mise run format:apply
+          git diff -- .
+
+      - name: Verify dependency lockfile
+        run: git diff --exit-code -- package-lock.json
