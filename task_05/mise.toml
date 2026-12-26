@@ -115,7 +115,6 @@ run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_manageme
 
 [tasks."development:start"]
 description = "Start the client and server development environment"
-alias = ["development"]
 depends = ["client:development", "server:development"]
 
 [tasks."build:production"]
@@ -135,13 +134,13 @@ description = "Audit project dependencies"
 run = "npm audit"
 
 # ==============================================================================
-# Workflow automation
+# Project quality
 # ==============================================================================
 
-[tasks.fix]
+[tasks."quality:fix"]
 description = "Apply lint fixes and code formatting"
 run = [{ task = "lint:fix" }, { task = "format:apply" }]
 
-[tasks.verify]
+[tasks."quality:verify"]
 description = "Run complete project validation"
 depends = ["format:check", "analysis:types", "lint:check", "build:production"]

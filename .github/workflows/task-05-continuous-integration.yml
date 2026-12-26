@@ -64,7 +64,7 @@ jobs:
 
       - name: Validate project
         id: project-validation
-        run: mise run verify
+        run: mise run quality:verify
 
       - name: Show formatting differences
         if: ${{ failure() && steps.project-validation.outcome == 'failure' }}
