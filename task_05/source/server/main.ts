@@ -1,6 +1,7 @@
+import { sql } from 'drizzle-orm';
 import express from 'express';
 import { serverConfiguration } from './configuration.js';
-import { databasePool } from './database.js';
+import { database } from './database.js';
 
 // =============================================================================
 // Application
@@ -14,7 +15,7 @@ const app = express();
 
 app.get('/api/health', async (_request, response) => {
   try {
-    await databasePool.query('SELECT 1');
+    await database.execute(sql`SELECT 1`);
 
     response.json({ status: 'ok' });
   } catch {
