@@ -36,3 +36,20 @@ export const sessions = pgTable(
   },
   (table) => [index('sessions_user_id_index').on(table.userId)],
 );
+
+// =============================================================================
+// Email verification tokens
+// =============================================================================
+
+export const emailVerificationTokens = pgTable(
+  'email_verification_tokens',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex('email_verification_tokens_user_id_unique_index').on(table.userId)],
+);
