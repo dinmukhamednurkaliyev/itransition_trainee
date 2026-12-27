@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import express from 'express';
 import { serverConfiguration } from './configuration.js';
 import { database } from './database.js';
+import { authenticationRouter } from './authentication.js';
 
 // =============================================================================
 // Application
@@ -28,6 +29,12 @@ app.get('/api/health', async (_request, response) => {
     response.status(503).json({ status: 'unavailable' });
   }
 });
+
+// =============================================================================
+// Application routes
+// =============================================================================
+
+app.use('/api/auth', authenticationRouter);
 
 // =============================================================================
 // Server startup
