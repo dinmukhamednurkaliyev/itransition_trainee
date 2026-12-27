@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import express from 'express';
-import { authenticationRouter } from './authentication/router.js';
+import { authenticationRouter } from './authentication/authentication-router.js';
 import { serverConfiguration } from './configuration.js';
 import { database } from './database.js';
 
