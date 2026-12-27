@@ -1,8 +1,8 @@
 // =============================================================================
-// Registration input
+// Sign-up validation result
 // =============================================================================
 
-type RegistrationValidationResult =
+type SignUpValidationResult =
   | {
       valid: true;
       data: {
@@ -20,10 +20,10 @@ type RegistrationValidationResult =
     };
 
 // =============================================================================
-// Registration validation
+// Sign-up validation
 // =============================================================================
 
-export function validateRegistration(body: unknown): RegistrationValidationResult {
+export function validateSignUp(body: unknown): SignUpValidationResult {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     return {
       valid: false,

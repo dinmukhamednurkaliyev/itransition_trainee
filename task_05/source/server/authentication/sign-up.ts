@@ -2,14 +2,14 @@ import type { Request, Response } from 'express';
 import { database } from '../database.js';
 import { hashPassword } from '../password.js';
 import { users } from '../schema.js';
-import { validateRegistration } from './validation.js';
+import { validateSignUp } from './sign-up-validation.js';
 
 // =============================================================================
-// Registration
+// Sign-up
 // =============================================================================
 
-export async function register(request: Request, response: Response): Promise<void> {
-  const validation = validateRegistration(request.body);
+export async function signUp(request: Request, response: Response): Promise<void> {
+  const validation = validateSignUp(request.body);
 
   if (!validation.valid) {
     response.status(400).json(validation.error);
