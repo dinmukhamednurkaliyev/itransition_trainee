@@ -3,6 +3,7 @@ import type { Request, Response } from 'express';
 import { database } from '../database.js';
 import { verifyPassword } from '../password.js';
 import { users } from '../schema.js';
+import { createSession, setSessionCookie } from './session.js';
 
 // =============================================================================
 // Sign-in validation result
@@ -41,6 +42,7 @@ export async function signIn(request: Request, response: Response): Promise<void
   try {
     const [user] = await database
       .select({
+        id: users.id,
         passwordHash: users.passwordHash,
         isBlocked: users.isBlocked,
       })
@@ -66,8 +68,21 @@ export async function signIn(request: Request, response: Response): Promise<void
       return;
     }
 
-    response.status(501).json({
-      message: 'Credentials verified. Session creation is not implemented.',
+    const session = await createSession(user.id);
+
+    if (!session) {
+      response.status(403).json({
+        code: 'ACCOUNT_UNAVAILABLE',
+        message: 'Your account is no longer available.',
+      });
+
+      return;
+    }
+
+    setSessionCookie(response, session);
+
+    response.status(200).json({
+      message: 'Signed in successfully.',
     });
   } catch (error) {
     const cause: unknown = error instanceof Error ? (error.cause ?? error) : error;
