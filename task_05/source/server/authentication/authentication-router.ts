@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { signIn } from './sign-in.js';
 import { signUp } from './sign-up.js';
 
 // =============================================================================
@@ -11,4 +12,5 @@ export const authenticationRouter = Router();
 // Authentication routes
 // =============================================================================
 
-authenticationRouter.post('/register', signUp);
+authenticationRouter.post('/sign-up', signUp);
+authenticationRouter.post('/sign-in', signIn);
