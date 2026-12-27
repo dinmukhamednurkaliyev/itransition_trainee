@@ -1,4 +1,7 @@
 import { Router } from 'express';
+import { database } from './database.js';
+import { hashPassword } from './password.js';
+import { users } from './schema.js';
 
 // =============================================================================
 // Authentication router
@@ -10,7 +13,7 @@ export const authenticationRouter = Router();
 // Registration
 // =============================================================================
 
-authenticationRouter.post('/register', (request, response) => {
+authenticationRouter.post('/register', async (request, response) => {
   const body: unknown = request.body;
 
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
@@ -53,7 +56,50 @@ authenticationRouter.post('/register', (request, response) => {
     return;
   }
 
-  response.status(501).json({
-    message: 'Registration is not implemented.',
-  });
+  const name = body.name.trim();
+  const email = body.email.trim().toLowerCase();
+  const password = body.password;
+
+  try {
+    const passwordHash = await hashPassword(password);
+
+    await database.insert(users).values({
+      name,
+      email,
+      passwordHash,
+    });
+
+    response.status(201).json({
+      message: 'Registration completed successfully.',
+    });
+  } catch (error) {
+    const cause: unknown = error instanceof Error ? (error.cause ?? error) : error;
+
+    if (
+      cause instanceof Error &&
+      'code' in cause &&
+      cause.code === '23505' &&
+      'constraint' in cause &&
+      cause.constraint === 'users_email_unique_index'
+    ) {
+      response.status(409).json({
+        code: 'EMAIL_ALREADY_EXISTS',
+        message: 'This email address is already registered.',
+      });
+
+      return;
+    }
+
+    console.error('Registration failed:', {
+      code:
+        cause instanceof Error && 'code' in cause && typeof cause.code === 'string'
+          ? cause.code
+          : 'UNKNOWN_ERROR',
+    });
+
+    response.status(500).json({
+      code: 'INTERNAL_SERVER_ERROR',
+      message: 'Unable to complete registration.',
+    });
+  }
 });
