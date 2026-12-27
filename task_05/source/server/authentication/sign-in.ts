@@ -1,4 +1,8 @@
+import { sql } from 'drizzle-orm';
 import type { Request, Response } from 'express';
+import { database } from '../database.js';
+import { verifyPassword } from '../password.js';
+import { users } from '../schema.js';
 
 // =============================================================================
 // Sign-in validation result
@@ -24,7 +28,7 @@ type SignInValidationResult =
 // Sign-in
 // =============================================================================
 
-export function signIn(request: Request, response: Response): void {
+export async function signIn(request: Request, response: Response): Promise<void> {
   const validation = validateSignIn(request.body);
 
   if (!validation.valid) {
@@ -32,9 +36,54 @@ export function signIn(request: Request, response: Response): void {
     return;
   }
 
-  response.status(501).json({
-    message: 'Sign-in is not implemented.',
-  });
+  const { email, password } = validation.data;
+
+  try {
+    const [user] = await database
+      .select({
+        passwordHash: users.passwordHash,
+        isBlocked: users.isBlocked,
+      })
+      .from(users)
+      .where(sql`lower(${users.email}) = ${email}`)
+      .limit(1);
+
+    if (!user || !(await verifyPassword(password, user.passwordHash))) {
+      response.status(401).json({
+        code: 'INVALID_CREDENTIALS',
+        message: 'Invalid email address or password.',
+      });
+
+      return;
+    }
+
+    if (user.isBlocked) {
+      response.status(403).json({
+        code: 'ACCOUNT_BLOCKED',
+        message: 'Your account has been blocked.',
+      });
+
+      return;
+    }
+
+    response.status(501).json({
+      message: 'Credentials verified. Session creation is not implemented.',
+    });
+  } catch (error) {
+    const cause: unknown = error instanceof Error ? (error.cause ?? error) : error;
+
+    console.error('Sign-in failed:', {
+      code:
+        cause instanceof Error && 'code' in cause && typeof cause.code === 'string'
+          ? cause.code
+          : 'UNKNOWN_ERROR',
+    });
+
+    response.status(500).json({
+      code: 'INTERNAL_SERVER_ERROR',
+      message: 'Unable to sign in.',
+    });
+  }
 }
 
 // =============================================================================
