@@ -1,5 +1,5 @@
-import { and, eq } from 'drizzle-orm';
-import type { Response } from 'express';
+import { and, eq, gt } from 'drizzle-orm';
+import type { Request, Response } from 'express';
 import { createHash, randomBytes } from 'node:crypto';
 import { database } from '../database.js';
 import { sessions, users } from '../schema.js';
@@ -20,6 +20,11 @@ type CreatedSession = {
   token: string;
   expiresAt: Date;
 };
+
+export type SessionUser = Pick<
+  typeof users.$inferSelect,
+  'id' | 'name' | 'email' | 'emailVerifiedAt'
+>;
 
 // =============================================================================
 // Session creation
@@ -61,6 +66,40 @@ export async function createSession(userId: string): Promise<CreatedSession | nu
 }
 
 // =============================================================================
+// Session validation
+// =============================================================================
+
+export async function getSessionUser(request: Request): Promise<SessionUser | null> {
+  const token = readSessionToken(request);
+
+  if (!token) {
+    return null;
+  }
+
+  const tokenHash = hashSessionToken(token);
+
+  const [user] = await database
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      emailVerifiedAt: users.emailVerifiedAt,
+    })
+    .from(sessions)
+    .innerJoin(users, eq(sessions.userId, users.id))
+    .where(
+      and(
+        eq(sessions.tokenHash, tokenHash),
+        gt(sessions.expiresAt, new Date()),
+        eq(users.isBlocked, false),
+      ),
+    )
+    .limit(1);
+
+  return user ?? null;
+}
+
+// =============================================================================
 // Session cookie
 // =============================================================================
 
@@ -72,6 +111,39 @@ export function setSessionCookie(response: Response, session: CreatedSession): v
     path: '/api',
     expires: session.expiresAt,
   });
+}
+
+// =============================================================================
+// Session token extraction
+// =============================================================================
+
+function readSessionToken(request: Request): string | null {
+  const cookieHeader = request.headers.cookie;
+
+  if (!cookieHeader) {
+    return null;
+  }
+
+  const prefix = `${sessionCookieName}=`;
+
+  const matchingCookies = cookieHeader
+    .split(';')
+    .map((cookie) => cookie.trim())
+    .filter((cookie) => cookie.startsWith(prefix));
+
+  const [sessionCookie] = matchingCookies;
+
+  if (matchingCookies.length !== 1 || !sessionCookie) {
+    return null;
+  }
+
+  const token = sessionCookie.slice(prefix.length);
+
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+    return null;
+  }
+
+  return token;
 }
 
 // =============================================================================
