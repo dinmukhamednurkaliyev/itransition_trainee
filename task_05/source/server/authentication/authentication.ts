@@ -2,6 +2,7 @@ import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import { getSessionUser, type SessionUser } from './session.js';
 import { signIn } from './sign-in.js';
+import { signOut } from './sign-out.js';
 import { signUp } from './sign-up.js';
 
 // =============================================================================
@@ -57,11 +58,33 @@ export async function requireAuthentication(
 }
 
 // =============================================================================
+// CSRF protection
+// =============================================================================
+
+export function requireCsrfProtection(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): void {
+  if (request.get('X-CSRF-Protection') !== '1') {
+    response.status(403).json({
+      code: 'CSRF_PROTECTION_REQUIRED',
+      message: 'The request could not be verified.',
+    });
+
+    return;
+  }
+
+  next();
+}
+
+// =============================================================================
 // Authentication routes
 // =============================================================================
 
 authenticationRouter.post('/sign-up', signUp);
-authenticationRouter.post('/sign-in', signIn);
+authenticationRouter.post('/sign-in', requireCsrfProtection, signIn);
+authenticationRouter.post('/sign-out', requireCsrfProtection, signOut);
 
 authenticationRouter.get(
   '/session',

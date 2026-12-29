@@ -1,5 +1,5 @@
 import { and, eq, gt } from 'drizzle-orm';
-import type { Request, Response } from 'express';
+import type { CookieOptions, Request, Response } from 'express';
 import { createHash, randomBytes } from 'node:crypto';
 import { database } from '../database.js';
 import { sessions, users } from '../schema.js';
@@ -11,6 +11,13 @@ import { sessions, users } from '../schema.js';
 const sessionTokenLength = 32;
 const sessionLifetime = 7 * 24 * 60 * 60 * 1000;
 const sessionCookieName = 'user_management_session';
+
+const sessionCookieOptions: CookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/api',
+};
 
 // =============================================================================
 // Session data
@@ -100,17 +107,32 @@ export async function getSessionUser(request: Request): Promise<SessionUser | nu
 }
 
 // =============================================================================
+// Session revocation
+// =============================================================================
+
+export async function revokeSession(request: Request): Promise<void> {
+  const token = readSessionToken(request);
+
+  if (!token) {
+    return;
+  }
+
+  await database.delete(sessions).where(eq(sessions.tokenHash, hashSessionToken(token)));
+}
+
+// =============================================================================
 // Session cookie
 // =============================================================================
 
 export function setSessionCookie(response: Response, session: CreatedSession): void {
   response.cookie(sessionCookieName, session.token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/api',
+    ...sessionCookieOptions,
     expires: session.expiresAt,
   });
+}
+
+export function clearSessionCookie(response: Response): void {
+  response.clearCookie(sessionCookieName, sessionCookieOptions);
 }
 
 // =============================================================================
