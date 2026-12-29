@@ -83,7 +83,11 @@ The application must attempt the insertion directly and handle a unique index vi
   - Email address.
   - Last login time, last activity time, or both.
   - User status.
-- Display the records in a defined sorted order, for example by last login time.
+- Display the records in a stable, meaningful sorted order, for example by last login time.
+- Preserve the email verification state when blocking or unblocking users. An unverified user
+  remains unverified after unblocking; a verified user returns to active status.
+- Change the last login time only after successful authentication, never when blocking,
+  unblocking, or otherwise editing an account.
 - Support multiple selection using individual row checkboxes.
 - Place an unlabeled select-all/deselect-all checkbox in the table header.
 - Allow selection of all users, including the currently authenticated user.
@@ -114,6 +118,9 @@ The application must attempt the insertion directly and handle a unique index vi
 - Do not place action buttons in individual data rows.
 - Provide tooltips for icon-only actions.
 - Provide meaningful validation, informational, success, and failure messages.
+- Explain why access is denied or why a user is redirected to another page.
+- Support direct navigation and browser refresh on public application routes, including `/register`.
+  Configure the deployed host to serve the application for client-side routes without masking API errors.
 - Distinguish expected business conflicts from unexpected internal failures and connection problems.
 - Do not expose raw database errors directly to users.
 - Do not use decorative wallpapers under the table, animations, or native browser alerts.
@@ -123,6 +130,43 @@ The application must attempt the insertion directly and handle a unique index vi
 - Registration time.
 - Additional activity information.
 - Activity sparklines, provided they represent actual activity data rather than static images.
+  Omit them when activity data is not collected and processed.
+
+## Deployment requirements
+
+- Configure the database connection through environment variables supplied by the hosting provider.
+  Do not assume that the production database is available on localhost.
+- Configure browser origins, API routing, and session cookies for the deployed environment.
+- Use a supported email delivery mechanism, preferably an HTTP-based provider API when SMTP
+  connections are restricted by the host.
+- Verify registration, email delivery, direct navigation, and protected operations on the deployed
+  application, not only in the local development environment.
+
+## Submission checklist
+
+Send the following to `p.lebedev@itransition.com` before the project start date:
+
+- Full name.
+- Link to the public source repository.
+- Link to the deployed application.
+- Link to a publicly accessible recorded demonstration.
+
+The demonstration must show:
+
+1. Registration and email confirmation.
+2. Login.
+3. Selection of a user other than the current user.
+4. Blocking that user and the updated status in the table.
+5. Unblocking that user and restoration of the previous verification state.
+6. Selection of all users, including the current user.
+7. Blocking all selected users and automatic redirection to the login page.
+8. The unique email index in the actual database, such as its entry in a database client's index list.
+9. The registration error handler for the corresponding database uniqueness violation and the
+   appropriate user-facing duplicate-email message.
+
+A schema declaration or migration file alone does not demonstrate that the index exists in the
+running database. Verify the deployed database and demonstrate the duplicate registration conflict.
+Do not replace the unique index with an application-level email existence check.
 
 ## Development workflow
 
@@ -149,8 +193,12 @@ internal build and preview tasks. Previous task names remain aliases for compati
 
 ## Engineering conventions
 
+- Apply high cohesion, low coupling, separation of concerns, encapsulation, composition, and a
+  single source of truth. Prefer KISS, DRY, and YAGNI over speculative abstractions.
 - Organize code by responsibility and reason for change. Keep operation-specific types,
   validation, and private helpers together; extract shared mechanisms only when justified.
+  Create a separate file only for a distinct responsibility, lifecycle, architectural boundary,
+  or genuine reuse. Avoid both unnecessary technical wrapper files and unrelated code in one module.
 - Use full, precise English identifiers and consistent file naming. Preserve established
   external contracts and standard technical abbreviations.
 - Use exactly two meaningful English words in sentence case for section headings in
@@ -162,6 +210,16 @@ internal build and preview tasks. Previous task names remain aliases for compati
   workflows and use architectural scopes such as client or server for specialized tasks.
   Use `object:action` or `object:scope:action` for specialized tasks; keep common workflows
   concise. Compose tasks instead of duplicating commands; run fixes before verification.
-  Verification must not modify source files or dependency lockfiles.
+  Verification must not modify source files or dependency lockfiles. Keep specialized tasks in the
+  same operational section as their aggregate task. Hide internal tasks where appropriate, and
+  retain existing command aliases for compatibility.
 - Keep changes small and coherent. Verify behavior, formatting, types, lint, and build
   before committing with Conventional Commits.
+- During guided development, explain the problem, its cause, the chosen approach, exact file paths,
+  code changes, syntax, data flow, and expected verification results in small coherent steps.
+  At the end of each stage, provide the final changed handwritten files or an exact diff for large
+  files. When implementation is delegated, perform the authorized changes and explain them without
+  requiring the developer to repeat the work.
+- Distinguish verified results from untested assumptions. Never report a successful build, test,
+  database migration, or deployment without evidence. Keep unrelated repository automation and
+  other assignments outside the scope of Task 05 changes.
