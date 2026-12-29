@@ -85,7 +85,6 @@ export function requireCsrfProtection(
 authenticationRouter.post('/sign-up', signUp);
 authenticationRouter.post('/sign-in', requireCsrfProtection, signIn);
 authenticationRouter.post('/sign-out', requireCsrfProtection, signOut);
-
 authenticationRouter.get(
   '/session',
   requireAuthentication,

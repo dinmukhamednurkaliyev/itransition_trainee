@@ -7,6 +7,38 @@ node = "26.15.0"
 postgres = "19.0"
 
 # ==============================================================================
+# Development workflows
+# ==============================================================================
+
+[tasks.development]
+description = "Start the client and server in development mode"
+depends = ["client:develop", "server:develop"]
+
+[tasks.build]
+description = "Check project types and build the production client"
+run = [{ task = "types:check" }, { task = "client:build" }]
+
+[tasks.preview]
+description = "Build and preview the client with the local server"
+run = [{ task = "build" }, { tasks = ["client:preview", "server:start"] }]
+
+# ==============================================================================
+# Quality workflows
+# ==============================================================================
+
+[tasks.quality]
+description = "Apply automatic code improvements and validate the project"
+run = [{ task = "quality:apply" }, { task = "quality:check" }]
+
+[tasks."quality:apply"]
+description = "Apply lint fixes and code formatting"
+run = [{ task = "lint:apply" }, { task = "format:apply" }]
+
+[tasks."quality:check"]
+description = "Check formatting, lint rules, types, and production build"
+depends = ["format:check", "lint:check", "build"]
+
+# ==============================================================================
 # Dependency management
 # ==============================================================================
 
@@ -14,12 +46,12 @@ postgres = "19.0"
 description = "Install project dependencies"
 run = "npm install"
 
-[tasks."dependencies:verify"]
-description = "Install dependencies without modifying the lockfile"
+[tasks."dependencies:install:locked"]
+description = "Install dependencies from the existing lockfile"
 run = "npm ci"
 
-[tasks."dependencies:outdated"]
-description = "List outdated dependencies"
+[tasks."dependencies:list:outdated"]
+description = "List outdated project dependencies"
 run = "npm outdated"
 
 # ==============================================================================
@@ -27,35 +59,35 @@ run = "npm outdated"
 # ==============================================================================
 
 [tasks."format:check"]
-description = "Check code formatting"
+description = "Check source code formatting"
 run = "npm exec --no -- oxfmt --check ."
 
 [tasks."format:apply"]
-description = "Apply code formatting"
+description = "Apply source code formatting"
 run = "npm exec --no -- oxfmt ."
 
 # ==============================================================================
 # Static analysis
 # ==============================================================================
 
-[tasks."analysis:types"]
+[tasks."types:check"]
 description = "Check client, server, and tooling TypeScript types"
 run = "npm exec --no -- tsc --build"
 
 [tasks."lint:check"]
-description = "Check source code quality"
+description = "Check source code against lint rules"
 run = "npm exec --no -- oxlint --deny-warnings ."
 
-[tasks."lint:fix"]
-description = "Apply lint fixes"
+[tasks."lint:apply"]
+description = "Apply automatic lint fixes"
 run = "npm exec --no -- oxlint --fix ."
 
 # ==============================================================================
-# Client development
+# Client
 # ==============================================================================
 
-[tasks."client:development"]
-description = "Start the client development server"
+[tasks."client:develop"]
+description = "Start the Vite development server"
 run = "npm run dev"
 
 [tasks."client:build"]
@@ -63,19 +95,19 @@ description = "Build the client for production"
 run = "npm exec --no -- vite build"
 
 [tasks."client:preview"]
-description = "Preview the production client build"
+description = "Preview the production client build locally"
 run = "npm run preview"
 
 # ==============================================================================
-# Server development
+# Server
 # ==============================================================================
 
-[tasks."server:development"]
-description = "Start the server in watch mode"
+[tasks."server:develop"]
+description = "Start the server with automatic restarts"
 run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts"
 
 [tasks."server:start"]
-description = "Start the server without watch mode"
+description = "Start the server without automatic restarts"
 run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
 
 # ==============================================================================
@@ -95,19 +127,19 @@ run = 'pg_ctl -D .postgresql -l .postgresql/server.log -o "-h 127.0.0.1 -p 5432"
 description = "Stop the local PostgreSQL server"
 run = "pg_ctl -D .postgresql -m fast -w stop"
 
-[tasks."database:status"]
+[tasks."database:check:status"]
 description = "Check the local PostgreSQL server status"
 run = "pg_ctl -D .postgresql status"
-
-[tasks."database:admin"]
-description = "Connect to PostgreSQL as the cluster administrator"
-interactive = true
-run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
 
 [tasks."database:connect"]
 description = "Connect to the application database"
 interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_management"
+
+[tasks."database:connect:administrator"]
+description = "Connect to PostgreSQL as the cluster administrator"
+interactive = true
+run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
 
 # ==============================================================================
 # Database migrations
@@ -126,37 +158,9 @@ description = "Check database migration history consistency"
 run = "npm exec --no -- drizzle-kit check"
 
 # ==============================================================================
-# Application development
-# ==============================================================================
-
-[tasks."development:start"]
-description = "Start the client and server development environment"
-depends = ["client:development", "server:development"]
-
-[tasks."build:production"]
-description = "Build the production client application"
-depends = ["client:build"]
-
-[tasks."preview:production"]
-description = "Preview the production client application"
-depends = ["client:preview"]
-
-# ==============================================================================
-# Security auditing
+# Security
 # ==============================================================================
 
 [tasks."security:audit"]
-description = "Audit project dependencies"
+description = "Audit project dependencies for security vulnerabilities"
 run = "npm audit"
-
-# ==============================================================================
-# Project quality
-# ==============================================================================
-
-[tasks."quality:fix"]
-description = "Apply lint fixes and code formatting"
-run = [{ task = "lint:fix" }, { task = "format:apply" }]
-
-[tasks."quality:verify"]
-description = "Run complete project validation"
-depends = ["format:check", "analysis:types", "lint:check", "build:production"]
