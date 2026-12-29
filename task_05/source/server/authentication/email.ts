@@ -8,6 +8,10 @@ import { emailVerificationTokens, users } from '../schema.js';
 // Email verification
 // =============================================================================
 
+/**
+ * Consumes a valid one-time token and confirms the email in one transaction.
+ * Preserves the account's blocking status and last login time.
+ */
 export async function verifyEmail(request: Request, response: Response): Promise<void> {
   response.set('Cache-Control', 'no-store');
 

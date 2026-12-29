@@ -24,6 +24,10 @@ export const authenticationRouter = Router();
 // Authentication middleware
 // =============================================================================
 
+/**
+ * Resolves the current user for each protected request and exposes it to subsequent handlers.
+ * Rejects requests without an accessible account before invoking the next handler.
+ */
 export async function requireAuthentication(
   request: Request,
   response: Response<unknown, AuthenticationLocals>,
@@ -62,6 +66,10 @@ export async function requireAuthentication(
 // CSRF protection
 // =============================================================================
 
+/**
+ * Requires a non-simple header on browser mutations.
+ * Relies on a restrictive cross-origin policy and does not replace authentication.
+ */
 export function requireCsrfProtection(
   request: Request,
   response: Response,

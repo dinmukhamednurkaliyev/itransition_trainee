@@ -10,7 +10,7 @@
     "skipLibCheck": true,
 
     // =========================================================================
-    // Module resolution and emission
+    // Module settings
     // =========================================================================
     "module": "nodenext",
     "moduleResolution": "nodenext",

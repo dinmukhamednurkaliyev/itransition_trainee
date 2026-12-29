@@ -1,5 +1,5 @@
 # ==============================================================================
-# Tool versions
+# Toolchain setup
 # ==============================================================================
 
 [tools]
@@ -14,12 +14,14 @@ postgres = "19.0"
 description = "Install project dependencies"
 run = "npm install"
 
-[tasks."dependencies:install:locked"]
+[tasks."dependencies:install-locked"]
 description = "Install dependencies from the existing lockfile"
+alias = ["dependencies:install:locked", "dependencies:verify"]
 run = "npm ci"
 
-[tasks."dependencies:list:outdated"]
+[tasks."dependencies:list-outdated"]
 description = "List outdated project dependencies"
+alias = ["dependencies:list:outdated", "dependencies:outdated"]
 run = "npm outdated"
 
 # ==============================================================================
@@ -48,12 +50,12 @@ alias = "lint:apply"
 run = "npm exec --no -- oxlint --fix ."
 
 # ==============================================================================
-# Type validation
+# Source validation
 # ==============================================================================
 
 [tasks."validation:check"]
 description = "Check client, server, and tooling TypeScript types"
-alias = "types:check"
+alias = ["types:check", "analysis:types"]
 run = "npm exec --no -- tsc --build"
 
 # ==============================================================================
@@ -62,25 +64,25 @@ run = "npm exec --no -- tsc --build"
 
 [tasks.development]
 description = "Start the client and server in development mode"
-depends = ["development:client:start", "development:server:start"]
+depends = ["client:develop", "server:develop"]
 
-[tasks."development:client:start"]
+[tasks."client:develop"]
 description = "Start the Vite development server"
-alias = "client:develop"
+alias = ["development:client:start", "client:development"]
 run = "npm run dev"
 
-[tasks."development:server:start"]
+[tasks."server:develop"]
 description = "Start the server with automatic restarts"
-alias = "server:develop"
+alias = ["development:server:start", "server:development"]
 run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts"
 
 # ==============================================================================
 # Runtime execution
 # ==============================================================================
 
-[tasks."runtime:server:start"]
+[tasks."server:start"]
 description = "Start the server without automatic restarts"
-alias = "server:start"
+alias = "runtime:server:start"
 run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
 
 # ==============================================================================
@@ -89,11 +91,12 @@ run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
 
 [tasks.build]
 description = "Check project types and build the production client"
-run = [{ task = "validation:check" }, { task = "build:client" }]
+run = [{ task = "validation:check" }, { task = "client:build" }]
 
-[tasks."build:client"]
+[tasks."client:build"]
 description = "Build the client for production"
-alias = "client:build"
+alias = "build:client"
+hide = true
 run = "npm exec --no -- vite build"
 
 # ==============================================================================
@@ -102,11 +105,12 @@ run = "npm exec --no -- vite build"
 
 [tasks.preview]
 description = "Build and preview the client with the local server"
-run = [{ task = "build" }, { tasks = ["preview:client", "runtime:server:start"] }]
+run = [{ task = "build" }, { tasks = ["client:preview", "server:start"] }]
 
-[tasks."preview:client"]
+[tasks."client:preview"]
 description = "Preview the production client build locally"
-alias = "client:preview"
+alias = "preview:client"
+hide = true
 run = "npm run preview"
 
 # ==============================================================================
@@ -126,8 +130,9 @@ run = 'pg_ctl -D .postgresql -l .postgresql/server.log -o "-h 127.0.0.1 -p 5432"
 description = "Stop the local PostgreSQL server"
 run = "pg_ctl -D .postgresql -m fast -w stop"
 
-[tasks."database:check:status"]
+[tasks."database:check-status"]
 description = "Check the local PostgreSQL server status"
+alias = ["database:check:status", "database:status"]
 run = "pg_ctl -D .postgresql status"
 
 [tasks."database:connect"]
@@ -135,8 +140,9 @@ description = "Connect to the application database"
 interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_management"
 
-[tasks."database:connect:administrator"]
+[tasks."database:administrator:connect"]
 description = "Connect to PostgreSQL as the cluster administrator"
+alias = ["database:connect:administrator", "database:admin"]
 interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
 
@@ -165,7 +171,7 @@ description = "Audit project dependencies for security vulnerabilities"
 run = "npm audit"
 
 # ==============================================================================
-# Quality workflows
+# Quality management
 # ==============================================================================
 
 [tasks.quality]

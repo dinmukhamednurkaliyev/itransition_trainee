@@ -128,22 +128,24 @@ The application must attempt the insertion directly and handle a unique index vi
 
 Use Mise from the `task_05` directory. The project uses npm, Node.js, and PostgreSQL.
 
-| Command                             | Purpose                                              |
-| ----------------------------------- | ---------------------------------------------------- |
-| `mise run dependencies:install`     | Install project dependencies                         |
-| `mise run database:start`           | Start the local PostgreSQL server                    |
-| `mise run development`              | Start the client and server together                 |
-| `mise run development:client:start` | Start only the client in development mode            |
-| `mise run development:server:start` | Start only the server in development mode            |
-| `mise run build`                    | Check types and build the production client          |
-| `mise run preview`                  | Build and preview the client with the server         |
-| `mise run quality`                  | Apply automatic fixes, then verify the project       |
-| `mise run quality:apply`            | Apply lint fixes and formatting                      |
-| `mise run quality:verify`           | Verify formatting, lint, types, and the client build |
+| Command                                | Purpose                                              |
+| -------------------------------------- | ---------------------------------------------------- |
+| `mise run dependencies:install`        | Install project dependencies                         |
+| `mise run dependencies:install-locked` | Install dependencies from the existing lockfile      |
+| `mise run database:start`              | Start the local PostgreSQL server                    |
+| `mise run development`                 | Start the client and server together                 |
+| `mise run client:develop`              | Start only the client in development mode            |
+| `mise run server:develop`              | Start only the server in development mode            |
+| `mise run server:start`                | Start the server without automatic restarts          |
+| `mise run build`                       | Check types and build the production client          |
+| `mise run preview`                     | Build and preview the client with the server         |
+| `mise run quality`                     | Apply automatic fixes, then verify the project       |
+| `mise run quality:apply`               | Apply lint fixes and formatting                      |
+| `mise run quality:verify`              | Verify formatting, lint, types, and the client build |
 
 PostgreSQL has an independent lifecycle. Initialize it once and apply migrations explicitly.
-Run `mise tasks ls` to discover specialized operations. The former task names remain aliases
-where they were renamed, so existing local commands continue to resolve.
+Run `mise tasks ls` to discover available operations and `mise tasks ls --hidden` to include
+internal build and preview tasks. Previous task names remain aliases for compatibility.
 
 ## Engineering conventions
 
@@ -154,9 +156,12 @@ where they were renamed, so existing local commands continue to resolve.
 - Use exactly two meaningful English words in sentence case for section headings in
   handwritten source and configuration files, with consistent equals-sign separators.
   Avoid empty or redundant sections and do not add comments to generated files or strict JSON.
+  Use JSDoc or TSDoc for significant public contracts, focusing on behavior and constraints.
 - Write concise English comments that explain intent, invariants, and non-obvious constraints.
 - Group Mise tasks by operation rather than implementation technology. Prefer shared
   workflows and use architectural scopes such as client or server for specialized tasks.
-  Compose tasks instead of duplicating commands; run fixes before verification.
+  Use `object:action` or `object:scope:action` for specialized tasks; keep common workflows
+  concise. Compose tasks instead of duplicating commands; run fixes before verification.
+  Verification must not modify source files or dependency lockfiles.
 - Keep changes small and coherent. Verify behavior, formatting, types, lint, and build
   before committing with Conventional Commits.

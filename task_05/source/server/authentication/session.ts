@@ -37,6 +37,10 @@ export type SessionUser = Pick<
 // Session creation
 // =============================================================================
 
+/**
+ * Creates a session and records the successful sign-in in one transaction.
+ * Returns null if the account no longer exists or is blocked.
+ */
 export async function createSession(userId: string): Promise<CreatedSession | null> {
   const token = randomBytes(sessionTokenLength).toString('base64url');
   const tokenHash = hashSessionToken(token);
@@ -76,6 +80,10 @@ export async function createSession(userId: string): Promise<CreatedSession | nu
 // Session validation
 // =============================================================================
 
+/**
+ * Resolves the current user only if the session is valid and the account is accessible.
+ * Does not extend the session or change the last login time.
+ */
 export async function getSessionUser(request: Request): Promise<SessionUser | null> {
   const token = readSessionToken(request);
 
@@ -110,6 +118,10 @@ export async function getSessionUser(request: Request): Promise<SessionUser | nu
 // Session revocation
 // =============================================================================
 
+/**
+ * Revokes only the session identified by the request cookie.
+ * Repeated calls are safe even when the session no longer exists.
+ */
 export async function revokeSession(request: Request): Promise<void> {
   const token = readSessionToken(request);
 
