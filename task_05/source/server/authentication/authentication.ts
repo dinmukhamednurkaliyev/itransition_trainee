@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
+import { verifyEmail } from './email.js';
 import { getSessionUser, type SessionUser } from './session.js';
 import { signIn } from './sign-in.js';
 import { signOut } from './sign-out.js';
@@ -85,6 +86,8 @@ export function requireCsrfProtection(
 authenticationRouter.post('/sign-up', signUp);
 authenticationRouter.post('/sign-in', requireCsrfProtection, signIn);
 authenticationRouter.post('/sign-out', requireCsrfProtection, signOut);
+authenticationRouter.post('/verify-email', requireCsrfProtection, verifyEmail);
+
 authenticationRouter.get(
   '/session',
   requireAuthentication,

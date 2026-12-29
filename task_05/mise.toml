@@ -83,7 +83,7 @@ description = "Apply automatic lint fixes"
 run = "npm exec --no -- oxlint --fix ."
 
 # ==============================================================================
-# Client
+# Client workflows
 # ==============================================================================
 
 [tasks."client:develop"]
@@ -99,7 +99,7 @@ description = "Preview the production client build locally"
 run = "npm run preview"
 
 # ==============================================================================
-# Server
+# Server workflows
 # ==============================================================================
 
 [tasks."server:develop"]
@@ -158,7 +158,7 @@ description = "Check database migration history consistency"
 run = "npm exec --no -- drizzle-kit check"
 
 # ==============================================================================
-# Security
+# Security workflows
 # ==============================================================================
 
 [tasks."security:audit"]
