@@ -49,9 +49,9 @@ run = "bunx --bun --no-install oxlint --deny-warnings ."
 description = "Apply safe lint fixes"
 run = "bunx --bun --no-install oxlint --fix ."
 
-# =============================================================================
-# Client
-# =============================================================================
+# ==============================================================================
+# Client workflows
+# ==============================================================================
 
 [tasks."client:development"]
 description = "Start the client development server"
@@ -65,9 +65,9 @@ run = "bunx --bun --no-install vite build"
 description = "Preview the production client build"
 run = "bunx --bun --no-install vite preview"
 
-# =============================================================================
-# Server
-# =============================================================================
+# ==============================================================================
+# Server workflows
+# ==============================================================================
 
 [tasks."server:development"]
 description = "Start the server in watch mode"
