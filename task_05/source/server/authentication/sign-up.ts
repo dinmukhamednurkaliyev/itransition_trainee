@@ -4,7 +4,7 @@ import { hashPassword } from '../password.js';
 import { users } from '../schema.js';
 
 // =============================================================================
-// Sign-up validation result
+// Sign-up contract
 // =============================================================================
 
 type SignUpValidationResult =
@@ -25,7 +25,7 @@ type SignUpValidationResult =
     };
 
 // =============================================================================
-// Sign-up
+// Sign-up operation
 // =============================================================================
 
 export async function signUp(request: Request, response: Response): Promise<void> {

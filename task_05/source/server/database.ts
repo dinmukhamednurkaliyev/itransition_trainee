@@ -3,7 +3,7 @@ import { Pool } from 'pg';
 import { databaseConfiguration } from './configuration.js';
 
 // =============================================================================
-// Database connection pool
+// Connection pool
 // =============================================================================
 
 const databasePool = new Pool({
@@ -12,7 +12,7 @@ const databasePool = new Pool({
 });
 
 // =============================================================================
-// Connection error handling
+// Connection errors
 // =============================================================================
 
 databasePool.on('error', (error) => {

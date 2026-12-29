@@ -17,7 +17,7 @@ if (!databaseUrl?.trim()) {
 }
 
 // =============================================================================
-// Drizzle Kit configuration
+// Migration configuration
 // =============================================================================
 
 export default defineConfig({

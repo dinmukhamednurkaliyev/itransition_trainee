@@ -136,7 +136,7 @@ export function clearSessionCookie(response: Response): void {
 }
 
 // =============================================================================
-// Session token extraction
+// Token extraction
 // =============================================================================
 
 function readSessionToken(request: Request): string | null {
@@ -169,7 +169,7 @@ function readSessionToken(request: Request): string | null {
 }
 
 // =============================================================================
-// Session token hashing
+// Token hashing
 // =============================================================================
 
 function hashSessionToken(token: string): string {

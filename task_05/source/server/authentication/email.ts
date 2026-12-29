@@ -77,7 +77,7 @@ export async function verifyEmail(request: Request, response: Response): Promise
 }
 
 // =============================================================================
-// Verification token validation
+// Token validation
 // =============================================================================
 
 function validateVerificationToken(body: unknown): string | null {
@@ -96,7 +96,7 @@ function validateVerificationToken(body: unknown): string | null {
 }
 
 // =============================================================================
-// Verification token hashing
+// Token hashing
 // =============================================================================
 
 function hashVerificationToken(token: string): string {

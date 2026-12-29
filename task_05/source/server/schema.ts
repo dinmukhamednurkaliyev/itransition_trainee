@@ -2,7 +2,7 @@ import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 // =============================================================================
-// Users
+// User records
 // =============================================================================
 
 export const users = pgTable(
@@ -21,7 +21,7 @@ export const users = pgTable(
 );
 
 // =============================================================================
-// Sessions
+// Session records
 // =============================================================================
 
 export const sessions = pgTable(
@@ -38,7 +38,7 @@ export const sessions = pgTable(
 );
 
 // =============================================================================
-// Email verification tokens
+// Verification tokens
 // =============================================================================
 
 export const emailVerificationTokens = pgTable(

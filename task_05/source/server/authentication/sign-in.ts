@@ -6,7 +6,7 @@ import { users } from '../schema.js';
 import { createSession, setSessionCookie } from './session.js';
 
 // =============================================================================
-// Sign-in validation result
+// Sign-in contract
 // =============================================================================
 
 type SignInValidationResult =
@@ -26,7 +26,7 @@ type SignInValidationResult =
     };
 
 // =============================================================================
-// Sign-in
+// Sign-in operation
 // =============================================================================
 
 export async function signIn(request: Request, response: Response): Promise<void> {

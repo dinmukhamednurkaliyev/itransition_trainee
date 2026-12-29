@@ -5,22 +5,22 @@ import { serverConfiguration } from './configuration.js';
 import { database } from './database.js';
 
 // =============================================================================
-// Application
+// Application initialization
 // =============================================================================
 
-const app = express();
+const application = express();
 
 // =============================================================================
-// Middleware
+// Request parsing
 // =============================================================================
 
-app.use(express.json());
+application.use(express.json());
 
 // =============================================================================
 // Health endpoint
 // =============================================================================
 
-app.get('/api/health', async (_request, response) => {
+application.get('/api/health', async (_request, response) => {
   try {
     await database.execute(sql`SELECT 1`);
 
@@ -34,7 +34,7 @@ app.get('/api/health', async (_request, response) => {
 // Application routes
 // =============================================================================
 
-app.use('/api/auth', authenticationRouter);
+application.use('/api/auth', authenticationRouter);
 
 // =============================================================================
 // Server startup
@@ -42,6 +42,6 @@ app.use('/api/auth', authenticationRouter);
 
 const { host, port } = serverConfiguration;
 
-app.listen(port, host, () => {
+application.listen(port, host, () => {
   console.log(`Server listening on http://${host}:${port}`);
 });

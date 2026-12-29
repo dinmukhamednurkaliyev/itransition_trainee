@@ -1,7 +1,7 @@
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 
 // =============================================================================
-// Password hashing configuration
+// Hashing configuration
 // =============================================================================
 
 const passwordHashVersion = 'scrypt-v1';
