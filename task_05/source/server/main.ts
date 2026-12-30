@@ -4,21 +4,9 @@ import { authenticationRouter } from './authentication/authentication.js';
 import { serverConfiguration } from './configuration.js';
 import { database } from './database.js';
 
-// =============================================================================
-// Application initialization
-// =============================================================================
-
 const application = express();
 
-// =============================================================================
-// Request parsing
-// =============================================================================
-
 application.use(express.json());
-
-// =============================================================================
-// Health endpoint
-// =============================================================================
 
 application.get('/api/health', async (_request, response) => {
   try {
@@ -30,15 +18,7 @@ application.get('/api/health', async (_request, response) => {
   }
 });
 
-// =============================================================================
-// Application routes
-// =============================================================================
-
 application.use('/api/auth', authenticationRouter);
-
-// =============================================================================
-// Server startup
-// =============================================================================
 
 const { host, port } = serverConfiguration;
 

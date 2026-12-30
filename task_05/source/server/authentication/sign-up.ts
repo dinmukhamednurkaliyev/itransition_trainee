@@ -1,11 +1,7 @@
 import type { Request, Response } from 'express';
 import { database } from '../database.js';
-import { hashPassword } from '../password.js';
+import { hashPassword } from './password.js';
 import { users } from '../schema.js';
-
-// =============================================================================
-// Sign-up contract
-// =============================================================================
 
 type SignUpValidationResult =
   | {
@@ -23,10 +19,6 @@ type SignUpValidationResult =
         message: string;
       };
     };
-
-// =============================================================================
-// Sign-up operation
-// =============================================================================
 
 export async function signUp(request: Request, response: Response): Promise<void> {
   const validation = validateSignUp(request.body);
@@ -81,10 +73,6 @@ export async function signUp(request: Request, response: Response): Promise<void
     });
   }
 }
-
-// =============================================================================
-// Sign-up validation
-// =============================================================================
 
 function validateSignUp(body: unknown): SignUpValidationResult {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {

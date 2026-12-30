@@ -172,24 +172,24 @@ Do not replace the unique index with an application-level email existence check.
 
 Use Mise from the `task_05` directory. The project uses npm, Node.js, and PostgreSQL.
 
-| Command                                | Purpose                                              |
-| -------------------------------------- | ---------------------------------------------------- |
-| `mise run dependencies:install`        | Install project dependencies                         |
-| `mise run dependencies:install-locked` | Install dependencies from the existing lockfile      |
-| `mise run database:start`              | Start the local PostgreSQL server                    |
-| `mise run development`                 | Start the client and server together                 |
-| `mise run client:develop`              | Start only the client in development mode            |
-| `mise run server:develop`              | Start only the server in development mode            |
-| `mise run server:start`                | Start the server without automatic restarts          |
-| `mise run build`                       | Check types and build the production client          |
-| `mise run preview`                     | Build and preview the client with the server         |
-| `mise run quality`                     | Apply automatic fixes, then verify the project       |
-| `mise run quality:apply`               | Apply lint fixes and formatting                      |
-| `mise run quality:verify`              | Verify formatting, lint, types, and the client build |
+| Command                             | Purpose                                         |
+| ----------------------------------- | ----------------------------------------------- |
+| `mise run install`                  | Install project dependencies                    |
+| `mise run restore`                  | Restore dependencies from the lockfile          |
+| `mise run check`                    | Check formatting, lint rules, and project types |
+| `mise run fix`                      | Fix lint violations and format project files    |
+| `mise run develop`                  | Start the client and server together            |
+| `mise run build`                    | Build the production client with type checking  |
+| `mise run preview`                  | Build and preview the client with the server    |
+| `mise run client:develop`           | Develop the client                              |
+| `mise run server:develop`           | Develop the server                              |
+| `mise run server:start`             | Start the server without automatic restarts     |
+| `mise run database:start`           | Start the local PostgreSQL server               |
+| `mise run database:migration:apply` | Apply pending database migrations               |
 
 PostgreSQL has an independent lifecycle. Initialize it once and apply migrations explicitly.
-Run `mise tasks ls` to discover available operations and `mise tasks ls --hidden` to include
-internal build and preview tasks. Previous task names remain aliases for compatibility.
+Run `mise tasks ls` to discover available operations. Run `mise run check` and `mise run build`
+separately before committing. The npm `build` script remains available for deployment tooling.
 
 ## Engineering conventions
 
@@ -199,20 +199,15 @@ internal build and preview tasks. Previous task names remain aliases for compati
   validation, and private helpers together; extract shared mechanisms only when justified.
   Create a separate file only for a distinct responsibility, lifecycle, architectural boundary,
   or genuine reuse. Avoid both unnecessary technical wrapper files and unrelated code in one module.
-- Use full, precise English identifiers and consistent file naming. Preserve established
-  external contracts and standard technical abbreviations.
-- Use exactly two meaningful English words in sentence case for section headings in
-  handwritten source and configuration files, with consistent equals-sign separators.
-  Avoid empty or redundant sections and do not add comments to generated files or strict JSON.
-  Use JSDoc or TSDoc for significant public contracts, focusing on behavior and constraints.
-- Write concise English comments that explain intent, invariants, and non-obvious constraints.
-- Group Mise tasks by operation rather than implementation technology. Prefer shared
-  workflows and use architectural scopes such as client or server for specialized tasks.
-  Use `object:action` or `object:scope:action` for specialized tasks; keep common workflows
-  concise. Compose tasks instead of duplicating commands; run fixes before verification.
-  Verification must not modify source files or dependency lockfiles. Keep specialized tasks in the
-  same operational section as their aggregate task. Hide internal tasks where appropriate, and
-  retain existing command aliases for compatibility.
+- Use full, precise English identifiers, PascalCase for React components, camelCase for
+  TypeScript identifiers, and kebab-case for other source filenames. Group files by architectural
+  responsibility and omit redundant context. Preserve external contracts and standard technical terms.
+- Prefer self-explanatory code without ordinary comments, documentation comments, or decorative
+  section separators. Preserve functional directives, attribution, and generated files.
+- Use short global Mise commands and component-first specialized names, such as
+  `client:develop`, `server:start`, and `database:migration:apply`. Group related tasks by order
+  without decorative headers. Compose operations rather than duplicating their implementation.
+  Keep verification non-mutating and separate the build from source checks.
 - Keep changes small and coherent. Verify behavior, formatting, types, lint, and build
   before committing with Conventional Commits.
 - During guided development, explain the problem, its cause, the chosen approach, exact file paths,

@@ -1,14 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
+import Application from './Application';
 import './index.css';
 
-// =============================================================================
-// Application mounting
-// =============================================================================
-
-createRoot(document.getElementById('app')!).render(
+createRoot(document.getElementById('application')!).render(
   <StrictMode>
-    <App />
+    <Application />
   </StrictMode>,
 );

@@ -1,10 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { boolean, index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
-// =============================================================================
-// User records
-// =============================================================================
-
 export const users = pgTable(
   'users',
   {
@@ -20,10 +16,6 @@ export const users = pgTable(
   (table) => [uniqueIndex('users_email_unique_index').on(sql`lower(${table.email})`)],
 );
 
-// =============================================================================
-// Session records
-// =============================================================================
-
 export const sessions = pgTable(
   'sessions',
   {
@@ -36,10 +28,6 @@ export const sessions = pgTable(
   },
   (table) => [index('sessions_user_id_index').on(table.userId)],
 );
-
-// =============================================================================
-// Verification tokens
-// =============================================================================
 
 export const emailVerificationTokens = pgTable(
   'email_verification_tokens',

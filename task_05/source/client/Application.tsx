@@ -1,16 +1,8 @@
 import { useState } from 'react';
 
-// =============================================================================
-// Health status
-// =============================================================================
-
 type ServerCheckStatus = 'unchecked' | 'checking' | 'passed' | 'failed';
 
-// =============================================================================
-// Application component
-// =============================================================================
-
-export default function App() {
+export default function Application() {
   const [serverCheckStatus, setServerCheckStatus] = useState<ServerCheckStatus>('unchecked');
 
   async function checkServerHealth() {

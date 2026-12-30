@@ -1,33 +1,17 @@
 import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
-import { verifyEmail } from './email.js';
+import { verifyEmail } from './email-verification.js';
 import { getSessionUser, type SessionUser } from './session.js';
 import { signIn } from './sign-in.js';
 import { signOut } from './sign-out.js';
 import { signUp } from './sign-up.js';
 
-// =============================================================================
-// Authentication context
-// =============================================================================
-
 export type AuthenticationLocals = {
   user: SessionUser;
 };
 
-// =============================================================================
-// Authentication router
-// =============================================================================
-
 export const authenticationRouter = Router();
 
-// =============================================================================
-// Authentication middleware
-// =============================================================================
-
-/**
- * Resolves the current user for each protected request and exposes it to subsequent handlers.
- * Rejects requests without an accessible account before invoking the next handler.
- */
 export async function requireAuthentication(
   request: Request,
   response: Response<unknown, AuthenticationLocals>,
@@ -62,14 +46,6 @@ export async function requireAuthentication(
   next();
 }
 
-// =============================================================================
-// CSRF protection
-// =============================================================================
-
-/**
- * Requires a non-simple header on browser mutations.
- * Relies on a restrictive cross-origin policy and does not replace authentication.
- */
 export function requireCsrfProtection(
   request: Request,
   response: Response,
@@ -86,10 +62,6 @@ export function requireCsrfProtection(
 
   next();
 }
-
-// =============================================================================
-// Authentication routes
-// =============================================================================
 
 authenticationRouter.post('/sign-up', signUp);
 authenticationRouter.post('/sign-in', requireCsrfProtection, signIn);

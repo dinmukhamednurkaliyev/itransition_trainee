@@ -4,14 +4,6 @@ import { createHash } from 'node:crypto';
 import { database } from '../database.js';
 import { emailVerificationTokens, users } from '../schema.js';
 
-// =============================================================================
-// Email verification
-// =============================================================================
-
-/**
- * Consumes a valid one-time token and confirms the email in one transaction.
- * Preserves the account's blocking status and last login time.
- */
 export async function verifyEmail(request: Request, response: Response): Promise<void> {
   response.set('Cache-Control', 'no-store');
 
@@ -80,10 +72,6 @@ export async function verifyEmail(request: Request, response: Response): Promise
   }
 }
 
-// =============================================================================
-// Token validation
-// =============================================================================
-
 function validateVerificationToken(body: unknown): string | null {
   if (
     typeof body !== 'object' ||
@@ -98,10 +86,6 @@ function validateVerificationToken(body: unknown): string | null {
 
   return body.token;
 }
-
-// =============================================================================
-// Token hashing
-// =============================================================================
 
 function hashVerificationToken(token: string): string {
   return createHash('sha256').update(token).digest('hex');

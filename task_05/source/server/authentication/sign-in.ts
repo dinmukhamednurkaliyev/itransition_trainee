@@ -1,13 +1,9 @@
 import { sql } from 'drizzle-orm';
 import type { Request, Response } from 'express';
 import { database } from '../database.js';
-import { verifyPassword } from '../password.js';
+import { verifyPassword } from './password.js';
 import { users } from '../schema.js';
 import { createSession, setSessionCookie } from './session.js';
-
-// =============================================================================
-// Sign-in contract
-// =============================================================================
 
 type SignInValidationResult =
   | {
@@ -24,10 +20,6 @@ type SignInValidationResult =
         message: string;
       };
     };
-
-// =============================================================================
-// Sign-in operation
-// =============================================================================
 
 export async function signIn(request: Request, response: Response): Promise<void> {
   const validation = validateSignIn(request.body);
@@ -100,10 +92,6 @@ export async function signIn(request: Request, response: Response): Promise<void
     });
   }
 }
-
-// =============================================================================
-// Sign-in validation
-// =============================================================================
 
 function validateSignIn(body: unknown): SignInValidationResult {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {

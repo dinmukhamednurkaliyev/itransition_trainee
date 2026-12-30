@@ -1,10 +1,6 @@
 import type { Request, Response } from 'express';
 import { clearSessionCookie, revokeSession } from './session.js';
 
-// =============================================================================
-// Sign-out operation
-// =============================================================================
-
 export async function signOut(request: Request, response: Response): Promise<void> {
   response.set('Cache-Control', 'no-store');
 

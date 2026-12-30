@@ -1,121 +1,82 @@
-# ==============================================================================
-# Toolchain setup
-# ==============================================================================
-
 [tools]
 node = "26.15.0"
 postgres = "19.0"
 
-# ==============================================================================
-# Dependency management
-# ==============================================================================
-
-[tasks."dependencies:install"]
+[tasks.install]
 description = "Install project dependencies"
 run = "npm install"
 
-[tasks."dependencies:install-locked"]
-description = "Install dependencies from the existing lockfile"
-alias = ["dependencies:install:locked", "dependencies:verify"]
+[tasks.restore]
+description = "Restore project dependencies from the lockfile"
 run = "npm ci"
 
-[tasks."dependencies:list-outdated"]
-description = "List outdated project dependencies"
-alias = ["dependencies:list:outdated", "dependencies:outdated"]
-run = "npm outdated"
+[tasks.check]
+description = "Check formatting, lint rules, and project types"
+depends = ["format:check", "lint:check", "types:check"]
 
-# ==============================================================================
-# Code formatting
-# ==============================================================================
+[tasks.fix]
+description = "Fix lint violations and format project files"
+run = [{ task = "lint:fix" }, { task = "format:apply" }]
 
-[tasks."format:check"]
-description = "Check source code formatting"
-run = "npm exec --no -- oxfmt --check ."
-
-[tasks."format:apply"]
-description = "Apply source code formatting"
-run = "npm exec --no -- oxfmt ."
-
-# ==============================================================================
-# Code linting
-# ==============================================================================
-
-[tasks."lint:check"]
-description = "Check source code against lint rules"
-run = "npm exec --no -- oxlint --deny-warnings ."
-
-[tasks."lint:fix"]
-description = "Apply automatic lint fixes"
-alias = "lint:apply"
-run = "npm exec --no -- oxlint --fix ."
-
-# ==============================================================================
-# Source validation
-# ==============================================================================
-
-[tasks."validation:check"]
-description = "Check client, server, and tooling TypeScript types"
-alias = ["types:check", "analysis:types"]
-run = "npm exec --no -- tsc --build"
-
-# ==============================================================================
-# Development workflows
-# ==============================================================================
-
-[tasks.development]
+[tasks.develop]
 description = "Start the client and server in development mode"
 depends = ["client:develop", "server:develop"]
 
-[tasks."client:develop"]
-description = "Start the Vite development server"
-alias = ["development:client:start", "client:development"]
-run = "npm run dev"
-
-[tasks."server:develop"]
-description = "Start the server with automatic restarts"
-alias = ["development:server:start", "server:development"]
-run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts"
-
-# ==============================================================================
-# Runtime execution
-# ==============================================================================
-
-[tasks."server:start"]
-description = "Start the server without automatic restarts"
-alias = "runtime:server:start"
-run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
-
-# ==============================================================================
-# Production builds
-# ==============================================================================
-
 [tasks.build]
-description = "Check project types and build the production client"
-run = [{ task = "validation:check" }, { task = "client:build" }]
-
-[tasks."client:build"]
-description = "Build the client for production"
-alias = "build:client"
-hide = true
-run = "npm exec --no -- vite build"
-
-# ==============================================================================
-# Application preview
-# ==============================================================================
+description = "Build the production client with type checking"
+run = [{ task = "client:build" }]
 
 [tasks.preview]
 description = "Build and preview the client with the local server"
 run = [{ task = "build" }, { tasks = ["client:preview", "server:start"] }]
 
-[tasks."client:preview"]
-description = "Preview the production client build locally"
-alias = "preview:client"
-hide = true
-run = "npm run preview"
+[tasks."dependencies:updates:list"]
+description = "List available dependency updates"
+run = "npm outdated"
 
-# ==============================================================================
-# Database management
-# ==============================================================================
+[tasks."dependencies:audit"]
+description = "Audit project dependencies for vulnerabilities"
+run = "npm audit"
+
+[tasks."format:check"]
+description = "Check project formatting"
+run = "npm exec --no -- oxfmt --check ."
+
+[tasks."format:apply"]
+description = "Format project files"
+run = "npm exec --no -- oxfmt ."
+
+[tasks."lint:check"]
+description = "Check project lint rules"
+run = "npm exec --no -- oxlint --deny-warnings ."
+
+[tasks."lint:fix"]
+description = "Fix supported lint violations"
+run = "npm exec --no -- oxlint --fix ."
+
+[tasks."types:check"]
+description = "Check client, server, and tooling types"
+run = "npm run types:check"
+
+[tasks."client:develop"]
+description = "Develop the client application"
+run = "npm run client:develop"
+
+[tasks."client:build"]
+description = "Build the client application with type checking"
+run = "npm run client:build"
+
+[tasks."client:preview"]
+description = "Preview the client application build"
+run = "npm run client:preview"
+
+[tasks."server:develop"]
+description = "Develop the server with automatic restarts"
+run = "node --watch --env-file-if-exists=.env --import tsx source/server/main.ts"
+
+[tasks."server:start"]
+description = "Start the server"
+run = "node --env-file-if-exists=.env --import tsx source/server/main.ts"
 
 [tasks."database:initialize"]
 description = "Initialize the local PostgreSQL cluster"
@@ -130,9 +91,8 @@ run = 'pg_ctl -D .postgresql -l .postgresql/server.log -o "-h 127.0.0.1 -p 5432"
 description = "Stop the local PostgreSQL server"
 run = "pg_ctl -D .postgresql -m fast -w stop"
 
-[tasks."database:check-status"]
+[tasks."database:status"]
 description = "Check the local PostgreSQL server status"
-alias = ["database:check:status", "database:status"]
 run = "pg_ctl -D .postgresql status"
 
 [tasks."database:connect"]
@@ -141,17 +101,12 @@ interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U user_management_application -d user_management"
 
 [tasks."database:administrator:connect"]
-description = "Connect to PostgreSQL as the cluster administrator"
-alias = ["database:connect:administrator", "database:admin"]
+description = "Connect as the cluster administrator"
 interactive = true
 run = "psql -h 127.0.0.1 -p 5432 -U postgres -d postgres"
 
-# ==============================================================================
-# Database migrations
-# ==============================================================================
-
 [tasks."database:migration:generate"]
-description = "Generate database migrations from the schema"
+description = "Generate migrations from the database schema"
 run = "npm exec --no -- drizzle-kit generate"
 
 [tasks."database:migration:apply"]
@@ -161,28 +116,3 @@ run = "npm exec --no -- drizzle-kit migrate"
 [tasks."database:migration:check"]
 description = "Check database migration history consistency"
 run = "npm exec --no -- drizzle-kit check"
-
-# ==============================================================================
-# Security auditing
-# ==============================================================================
-
-[tasks."security:audit"]
-description = "Audit project dependencies for security vulnerabilities"
-run = "npm audit"
-
-# ==============================================================================
-# Quality management
-# ==============================================================================
-
-[tasks.quality]
-description = "Apply automatic code improvements and validate the project"
-run = [{ task = "quality:apply" }, { task = "quality:verify" }]
-
-[tasks."quality:apply"]
-description = "Apply lint fixes and code formatting"
-run = [{ task = "lint:fix" }, { task = "format:apply" }]
-
-[tasks."quality:verify"]
-description = "Check formatting, lint rules, types, and production build"
-alias = "quality:check"
-depends = ["format:check", "lint:check", "build"]
